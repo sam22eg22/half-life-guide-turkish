@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "Half-Life Rehber — Birleşik HUD Paneli",
+  "short_name": "HL Rehber",
+  "description": "7 oyunluk çevrimdışı Half-Life & CS 1.6 rehberi: bölüm takipçisi, birleşik konsol hileleri, yerel danışman, ekipman, bölge topolojisi haritası ve düşman analizi.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D0E10",
+  "theme_color": "#FF8C00",
+  "categories": ["games", "utilities", "reference"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

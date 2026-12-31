@@ -1,0 +1,6 @@
+{
+  "name": "Half-Life Rehber — Birleşik HUD Paneli",
+  "description": "7 oyunluk çevrimdışı Half-Life & CS 1.6 rehberi: bölüm takipçisi, birleşik konsol hileleri, yerel danışman, ekipman, bölge topolojisi haritası ve düşman analizi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

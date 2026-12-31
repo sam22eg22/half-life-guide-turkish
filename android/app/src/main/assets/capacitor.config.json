@@ -1,0 +1,16 @@
+{
+	"appId": "com.halfliferehber.hud",
+	"appName": "Half-Life Rehber",
+	"webDir": "dist",
+	"backgroundColor": "#0D0E10",
+	"server": {
+		"androidScheme": "https",
+		"cleartext": false
+	},
+	"android": {
+		"backgroundColor": "#0D0E10",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	}
+}

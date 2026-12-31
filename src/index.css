@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hev-orange: #FF8C00;
+  --color-security-blue: #2F80ED;
+  --color-tactical-green: #27AE60;
+  --color-hud-amber: #D4A017;
+  --color-combine-blue: #38BDF8;
+  --color-core-orange: #F97316;
+  --color-outland-emerald: #10B981;
+
+  --color-primary: #FF8C00;
+  --color-on-primary: #111214;
+  --color-primary-container: #3A2000;
+  --color-on-primary-container: #FFB76B;
+
+  --color-security-container: #0B2545;
+  --color-on-security-container: #93C5FD;
+  --color-tactical-container: #0A2E1A;
+  --color-on-tactical-container: #86EFAC;
+  --color-hud-container: #332605;
+  --color-on-hud-container: #FDE047;
+  --color-combine-container: #1E293B;
+  --color-on-combine-container: #BAE6FD;
+  --color-core-container: #431407;
+  --color-on-core-container: #FDBA74;
+  --color-outland-container: #064E3B;
+  --color-on-outland-container: #6EE7B7;
+
+  --color-secondary: #85CFFF;
+  --color-on-secondary: #00344C;
+  --color-secondary-container: #004C6C;
+  --color-on-secondary-container: #C7E7FF;
+
+  --color-background: #0D0E10;
+  --color-on-background: #F1F3F5;
+  --color-surface: #121417;
+  --color-surface-dim: #0D0E10;
+  --color-surface-bright: #262A30;
+  --color-surface-container-lowest: #0A0B0D;
+  --color-surface-container-low: #16191D;
+  --color-surface-container: #1C2026;
+  --color-surface-container-high: #232830;
+  --color-surface-container-highest: #2C323B;
+  --color-on-surface: #F1F3F5;
+  --color-on-surface-variant: #A8B0BC;
+  --color-outline: #6E7785;
+  --color-outline-variant: #2C323B;
+  --color-hud-scanline: #1A1E24;
+
+  --color-success: #34D399;
+  --color-on-success: #052E16;
+  --color-success-container: #064E3B;
+  --color-on-success-container: #A7F3D0;
+  --color-warning: #FBBF24;
+  --color-on-warning: #1C1917;
+  --color-warning-container: #451A03;
+  --color-on-warning-container: #FDE68A;
+  --color-error: #F87171;
+  --color-on-error: #450A0A;
+  --color-error-container: #7F1D1D;
+  --color-on-error-container: #FECACA;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-label: "Geist Mono", monospace;
+
+  --text-display-lg: 2.5rem;
+  --text-display-lg--line-height: 2.75rem;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.25rem;
+  --text-headline-md--line-height: 1.625rem;
+  --text-headline-md--letter-spacing: -0.1px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 1.0625rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.1875rem;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 500;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+/* Dynamic per-game HUD accent theme variables */
+html[data-game="hl1"] {
+  --accent: #FF8C00;
+  --accent-on: #111214;
+  --accent-container: #3A2000;
+  --accent-text: #FFB76B;
+  --hud-tint: rgba(255, 140, 0, 0.08);
+}
+
+html[data-game="bs"] {
+  --accent: #2F80ED;
+  --accent-on: #F1F3F5;
+  --accent-container: #0B2545;
+  --accent-text: #93C5FD;
+  --hud-tint: rgba(47, 128, 237, 0.09);
+}
+
+html[data-game="decay"] {
+  --accent: #27AE60;
+  --accent-on: #052E16;
+  --accent-container: #0A2E1A;
+  --accent-text: #86EFAC;
+  --hud-tint: rgba(39, 174, 96, 0.08);
+}
+
+html[data-game="cs16"] {
+  --accent: #D4A017;
+  --accent-on: #111214;
+  --accent-container: #332605;
+  --accent-text: #FDE047;
+  --hud-tint: rgba(212, 160, 23, 0.08);
+}
+
+html[data-game="hl2"] {
+  --accent: #38BDF8;
+  --accent-on: #082F49;
+  --accent-container: #1E293B;
+  --accent-text: #BAE6FD;
+  --hud-tint: rgba(56, 189, 248, 0.09);
+}
+
+html[data-game="ep1"] {
+  --accent: #F97316;
+  --accent-on: #111214;
+  --accent-container: #431407;
+  --accent-text: #FDBA74;
+  --hud-tint: rgba(249, 115, 22, 0.09);
+}
+
+html[data-game="ep2"] {
+  --accent: #10B981;
+  --accent-on: #022C22;
+  --accent-container: #064E3B;
+  --accent-text: #6EE7B7;
+  --hud-tint: rgba(16, 185, 129, 0.08);
+}
+
+.theme-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.theme-accent-text {
+  color: var(--accent);
+}
+
+.theme-accent-border {
+  border-color: var(--accent);
+}
+
+.theme-accent-soft {
+  background-color: var(--accent-container);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.hud-backdrop {
+  background-color: #0D0E10;
+  background-image:
+    radial-gradient(ellipse 80% 35% at 50% 0%, var(--hud-tint) 0%, transparent 70%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Custom thin dark scrollbar for horizontal game selector */
+.hud-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.hud-scroll::-webkit-scrollbar-track {
+  background: #0A0B0D;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: #2C323B;
+}
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Remove default marker on summary */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

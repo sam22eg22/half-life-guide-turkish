@@ -1,0 +1,1524 @@
+<!DOCTYPE html><html lang="tr" data-game="hl1"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Half-Life Rehber — Birleşik HUD Paneli</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="07d0a8bb67bc1c5c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hev-orange': '#FF8C00',
+        'security-blue': '#2F80ED',
+        'tactical-green': '#27AE60',
+        'hud-amber': '#D4A017',
+        'combine-blue': '#38BDF8',
+        'core-orange': '#F97316',
+        'outland-emerald': '#10B981',
+        'primary': '#FF8C00',
+        'on-primary': '#111214',
+        'primary-container': '#3A2000',
+        'on-primary-container': '#FFB76B',
+        'security-container': '#0B2545',
+        'on-security-container': '#93C5FD',
+        'tactical-container': '#0A2E1A',
+        'on-tactical-container': '#86EFAC',
+        'hud-container': '#332605',
+        'on-hud-container': '#FDE047',
+        'combine-container': '#1E293B',
+        'on-combine-container': '#BAE6FD',
+        'core-container': '#431407',
+        'on-core-container': '#FDBA74',
+        'outland-container': '#064E3B',
+        'on-outland-container': '#6EE7B7',
+        'secondary': '#85CFFF',
+        'on-secondary': '#00344C',
+        'secondary-container': '#004C6C',
+        'on-secondary-container': '#C7E7FF',
+        'background': '#0D0E10',
+        'on-background': '#F1F3F5',
+        'surface': '#121417',
+        'surface-dim': '#0D0E10',
+        'surface-bright': '#262A30',
+        'surface-container-lowest': '#0A0B0D',
+        'surface-container-low': '#16191D',
+        'surface-container': '#1C2026',
+        'surface-container-high': '#232830',
+        'surface-container-highest': '#2C323B',
+        'on-surface': '#F1F3F5',
+        'on-surface-variant': '#A8B0BC',
+        'outline': '#6E7785',
+        'outline-variant': '#2C323B',
+        'hud-scanline': '#1A1E24',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#1C1917',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FECACA',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'xl': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&amp;family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    /* Oyuna göre dinamik HUD tema renkleri */
+    html[data-game="hl1"] { --accent: #FF8C00; --accent-on: #111214; --accent-container: #3A2000; --accent-text: #FFB76B; --hud-tint: rgba(255, 140, 0, 0.08); }
+    html[data-game="bs"] { --accent: #2F80ED; --accent-on: #F1F3F5; --accent-container: #0B2545; --accent-text: #93C5FD; --hud-tint: rgba(47, 128, 237, 0.09); }
+    html[data-game="decay"] { --accent: #27AE60; --accent-on: #052E16; --accent-container: #0A2E1A; --accent-text: #86EFAC; --hud-tint: rgba(39, 174, 96, 0.08); }
+    html[data-game="cs16"] { --accent: #D4A017; --accent-on: #111214; --accent-container: #332605; --accent-text: #FDE047; --hud-tint: rgba(212, 160, 23, 0.08); }
+    html[data-game="hl2"] { --accent: #38BDF8; --accent-on: #082F49; --accent-container: #1E293B; --accent-text: #BAE6FD; --hud-tint: rgba(56, 189, 248, 0.09); }
+    html[data-game="ep1"] { --accent: #F97316; --accent-on: #111214; --accent-container: #431407; --accent-text: #FDBA74; --hud-tint: rgba(249, 115, 22, 0.09); }
+    html[data-game="ep2"] { --accent: #10B981; --accent-on: #022C22; --accent-container: #064E3B; --accent-text: #6EE7B7; --hud-tint: rgba(16, 185, 129, 0.08); }
+
+    .theme-accent-bg { background-color: var(--accent); color: var(--accent-on); }
+    .theme-accent-text { color: var(--accent); }
+    .theme-accent-border { border-color: var(--accent); }
+    .theme-accent-soft { background-color: var(--accent-container); color: var(--accent-text); border-color: var(--accent); }
+
+    .hud-backdrop {
+      background-color: #0D0E10;
+      background-image:
+        radial-gradient(ellipse 80% 35% at 50% 0%, var(--hud-tint) 0%, transparent 70%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="hud-window" class="w-full min-h-screen flex flex-col hud-backdrop">
+    <!-- Üst HUD Çubuğu -->
+    <header class="sticky top-0 z-20 bg-surface-container-low border-b border-outline-variant">
+      <div class="h-0.5 w-full theme-accent-bg"></div>
+      <div id="header-inner" class="max-w-7xl mx-auto px-page-margin md:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
+          <div id="header-emblem" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center rounded-sm bg-surface-container-lowest border theme-accent-border theme-accent-text">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
+              <path d="M6.5 4.5H10.2L15.8 19.5H12.7L11.1 14.8L8.1 19.5H4.9L9.8 11.8L8.2 7.2H6.5V4.5Z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight truncate">Half-Life Rehber</span>
+            <span id="header-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text tracking-wider uppercase truncate">KARANLIK TESİS // HEV-04</span>
+          </div>
+        </div>
+
+        <div class="shrink-0 flex items-center gap-1.5 sm:gap-gutter-xs">
+          <div class="inline-flex items-center gap-1 px-1.5 sm:px-gutter-sm py-gutter-xs rounded-sm bg-success-container border border-success">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success shrink-0"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container uppercase whitespace-nowrap">Çevrimdışı Hazır</span>
+          </div>
+          <button id="layout-toggle-btn" type="button" onclick="toggleLayoutMode()" aria-label="Dikey ve Yatay Mod Arasında Geçiş Yap" class="inline-flex items-center gap-1 px-1.5 sm:px-gutter-sm py-gutter-xs rounded-sm bg-surface-container hover:bg-surface-container-high border border-outline-variant hover:border-primary text-on-surface transition-colors duration-state-change">
+            <span id="layout-toggle-icon" class="material-symbols-outlined text-body-sm theme-accent-text">stay_current_portrait</span>
+            <span id="layout-toggle-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase whitespace-nowrap">Dikey Mod</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Birleşik Dikey & Yatay HUD Gövdesi -->
+    <main id="hud-main" class="flex-1 min-w-0 px-page-margin md:px-gutter-lg py-gutter-sm md:py-gutter-lg">
+      <div id="hud-grid" class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-start gap-gutter-sm md:gap-gutter-lg">
+
+        <!-- SOL SÜTUN / ÜST ALAN: Aktif Logo/Tema Rozeti + Oyun Seçici -->
+        <aside id="hud-sidebar" class="order-1 w-full md:w-80 lg:w-96 shrink-0 flex flex-col gap-gutter-sm md:gap-gutter-md">
+          <!-- Aktif Oyun HUD Durum Kartı -->
+          <section class="rounded-none bg-surface-container-low border border-outline-variant border-l-4 theme-accent-border p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs md:gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div id="hero-app-logo" class="w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-sm theme-accent-soft border flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><path d="M6.5 4.5H10.2L15.8 19.5H12.7L11.1 14.8L8.1 19.5H4.9L9.8 11.8L8.2 7.2H6.5V4.5Z" fill="currentColor"></path></svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase tracking-wider">AKTİF HUD MODÜLÜ</span>
+                  <h1 id="hero-game-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Half-Life</h1>
+                </div>
+              </div>
+              <span id="hero-progress-badge" data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft tabular-nums">12 / 18 BÖLÜM</span>
+            </div>
+
+            <div class="w-full h-2 rounded-none bg-surface-container-lowest overflow-hidden border border-outline-variant">
+              <div id="hero-progress-bar" class="h-full theme-accent-bg transition-colors duration-state-change" style="width: 67%;"></div>
+            </div>
+
+            <p id="hero-game-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Araştırma tesisi hayatta kalma notları, bölüm geçiş adımları, konsol komutları ve yerel kayıt eşleştirme rehberi.
+            </p>
+          </section>
+
+          <!-- Oyun Seçim Menüsü (7 Oyun) -->
+          <section class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs md:gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase tracking-tight">Oyun Seçim Menüsü</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase">7 OYUN</span>
+            </div>
+
+            <div id="game-list" class="flex flex-row overflow-x-auto pb-gutter-xs md:pb-0 md:flex-col md:overflow-visible gap-gutter-xs">
+              <!-- 1. Half-Life -->
+              <button type="button" data-game-card="hl1" onclick="selectGame(&#39;hl1&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border-2 theme-accent-border p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-primary-container border border-hev-orange text-hev-orange flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><path d="M6.5 4.5H10.2L15.8 19.5H12.7L11.1 14.8L8.1 19.5H4.9L9.8 11.8L8.2 7.2H6.5V4.5Z" fill="currentColor"></path></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Half-Life</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase truncate">HEV TURUNCUSU • LAMBDA</span>
+                  </div>
+                </div>
+                <span data-active-pill="hl1" data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-hev-orange text-on-primary uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 2. Blue Shift -->
+              <button type="button" data-game-card="bs" onclick="selectGame(&#39;bs&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-security-blue p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-security-container border border-security-blue text-security-blue flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.8V11.6C4.5 16.5 7.7 20.9 12 22C16.3 20.9 19.5 16.5 19.5 11.6V5.8L12 2.5Z" stroke="currentColor" stroke-width="2"></path><path d="M9.5 12L11.3 13.8L15 10.1" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Blue Shift</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-security-container uppercase truncate">GÜVENLİK MAVİSİ • KORUMA</span>
+                  </div>
+                </div>
+                <span data-active-pill="bs" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-security-blue text-on-surface uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 3. Decay -->
+              <button type="button" data-game-card="decay" onclick="selectGame(&#39;decay&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-tactical-green p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-tactical-container border border-tactical-green text-tactical-green flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="2"></circle><circle cx="15" cy="12" r="5" stroke="currentColor" stroke-width="2"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Decay</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-tactical-container uppercase truncate">TAKTİK YEŞİL • EŞLİ GÖREV</span>
+                  </div>
+                </div>
+                <span data-active-pill="decay" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-tactical-green text-on-success uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 4. Counter-Strike 1.6 -->
+              <button type="button" data-game-card="cs16" onclick="selectGame(&#39;cs16&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-hud-amber p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-hud-container border border-hud-amber text-hud-amber flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2"></circle><path d="M12 2.5V6.5M12 17.5V21.5M2.5 12H6.5M17.5 12H21.5" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="12" r="1.8" fill="currentColor"></circle></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Counter-Strike 1.6</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-hud-container uppercase truncate">ÇELİK / KEHRİBAR • TAKTİK</span>
+                  </div>
+                </div>
+                <span data-active-pill="cs16" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-hud-amber text-on-primary uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 5. Half-Life 2 -->
+              <button type="button" data-game-card="hl2" onclick="selectGame(&#39;hl2&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-combine-blue p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-combine-container border border-combine-blue text-combine-blue flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" stroke-dasharray="10 3"></circle><path d="M9.2 7.5H11.5L14.8 16.5H12.9L12 13.8L10.2 16.5H8.4L11.2 12L10.3 9.2H9.2V7.5Z" fill="currentColor"></path></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Half-Life 2</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-combine-container uppercase truncate">COMBINE MAVİSİ • ŞEHİR 17</span>
+                  </div>
+                </div>
+                <span data-active-pill="hl2" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-combine-blue text-on-primary uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 6. Episode One -->
+              <button type="button" data-game-card="ep1" onclick="selectGame(&#39;ep1&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-core-orange p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-core-container border border-core-orange text-core-orange flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2" stroke="currentColor" stroke-width="2"></polygon><path d="M9.2 7.5H11.5L14.8 16.5H12.9L12 13.8L10.2 16.5H8.4L11.2 12L10.3 9.2H9.2V7.5Z" fill="currentColor"></path></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Episode One</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-core-container uppercase truncate">ÇEKİRDEK TURUNCU • KIRMIZI</span>
+                  </div>
+                </div>
+                <span data-active-pill="ep1" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-core-orange text-on-primary uppercase">SEÇİLİ</span>
+              </button>
+
+              <!-- 7. Episode Two -->
+              <button type="button" data-game-card="ep2" onclick="selectGame(&#39;ep2&#39;)" class="game-card shrink-0 w-60 md:w-full text-left rounded-none bg-surface-container border border-outline-variant hover:border-outland-emerald p-gutter-sm flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-sm bg-outland-container border border-outland-emerald text-outland-emerald flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" aria-hidden="true"><path d="M12 3C7.5 5.2 5 9.2 5 13.5C5 17.5 8 20.5 12 20.5C16 20.5 19 17.5 19 13.5C19 9.2 16.5 5.2 12 3Z" stroke="currentColor" stroke-width="2"></path><path d="M9.5 9H11.5L14.5 16.5H12.8L12 14.3L10.5 16.5H8.8L11.2 12.7L10.4 10.4H9.5V9Z" fill="currentColor"></path></svg>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Episode Two</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-outland-container uppercase truncate">OUTLAND ZÜMRÜT • BEYAZ ORMAN</span>
+                  </div>
+                </div>
+                <span data-active-pill="ep2" hidden data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-outland-emerald text-on-success uppercase">SEÇİLİ</span>
+              </button>
+            </div>
+          </section>
+        </aside>
+
+        <!-- ORTA ANA ALAN: Seçili Aktif Modül (6 Modül) -->
+        <section id="hud-main-section" class="order-3 md:order-2 flex-1 min-w-0 flex flex-col gap-gutter-sm md:gap-gutter-md">
+          <!-- PANEL 1: BÖLÜMLER -->
+          <div id="panel-chapters" class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h2 id="guide-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Half-Life Bölümleri (18)</h2>
+                <span id="chapter-counter" data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft tabular-nums">5 / 18 TAMAMLANDI</span>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="filterChapters(&#39;all&#39;)" data-filter="all" class="filter-btn theme-accent-bg px-gutter-md py-gutter-xs rounded-sm border theme-accent-border font-label text-label-md uppercase transition-colors duration-state-change">Tümü</button>
+                <button type="button" onclick="filterChapters(&#39;next&#39;)" data-filter="next" class="filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change">Sıradaki</button>
+                <button type="button" onclick="filterChapters(&#39;done&#39;)" data-filter="done" class="filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change">Tamamlanan</button>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                <input id="chapter-search" type="search" oninput="renderChapters()" placeholder="Bölüm veya harita kodu ara (örn: c1a0, Ravenholm)..." class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 pl-10 pr-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline">
+              </div>
+              <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-xs sm:p-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase shrink-0">BİRLEŞİK KONSOL:</span>
+                  <code id="chapter-combo-output" data-design-text-token="label-md" class="font-label text-label-md theme-accent-text truncate select-all">sv_cheats 1; map c2a1</code>
+                </div>
+                <button type="button" onclick="copyCommand(this, document.getElementById(&#39;chapter-combo-output&#39;).textContent)" class="shrink-0 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded-sm theme-accent-bg hover:opacity-90 font-label text-label-sm uppercase transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-body-sm">content_copy</span>
+                  <span class="copy-label">Kopyala</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="chapter-list" class="flex flex-col gap-gutter-sm" aria-live="polite"></div>
+          </div>
+
+          <!-- PANEL 2: HİLELER -->
+          <div id="panel-cheats" class="hidden flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h2 id="cheats-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Half-Life Hile Kodları</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase">TEK DOKUNUŞLA KOPYALA</span>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="filterCheats(&#39;all&#39;)" data-cheat-filter="all" class="cheat-filter-btn theme-accent-bg px-gutter-md py-gutter-xs rounded-sm border theme-accent-border font-label text-label-md uppercase transition-colors duration-state-change">Tümü</button>
+                <button type="button" onclick="filterCheats(&#39;maps&#39;)" data-cheat-filter="maps" class="cheat-filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change">Harita Kodları</button>
+                <button type="button" onclick="filterCheats(&#39;cheats&#39;)" data-cheat-filter="cheats" class="cheat-filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change">Konsol</button>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                <input id="cheat-search" type="search" oninput="renderCheats()" placeholder="Komut, harita kodu veya açıklama ara (örn: god, map c1a0)..." class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline">
+              </div>
+            </div>
+
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Birleşik Konsol Satırı</h3>
+                <button type="button" onclick="resetBuilder()" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface uppercase">Sıfırla</button>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs" id="builder-pills"></div>
+              <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <code id="builder-output" data-design-text-token="label-md" class="font-label text-label-md theme-accent-text break-all select-all">sv_cheats 1; map c1a0</code>
+                <button type="button" onclick="copyCommand(this, document.getElementById(&#39;builder-output&#39;).textContent)" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm theme-accent-bg hover:opacity-90 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-body-sm">content_copy</span>
+                  <span class="copy-label font-label text-label-sm uppercase">Kopyala</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="cheat-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm" aria-live="polite"></div>
+          </div>
+
+          <!-- PANEL 3: ÇEVRİMDIŞI YZ DANIŞMAN -->
+          <div id="panel-advisor" class="hidden flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm md:gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase tracking-wider">YEREL VERİ TABANI • ÇEVRİMDIŞI</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Çevrimdışı YZ Danışman</h2>
+                </div>
+                <span id="analysis-source" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft uppercase">TAMAMEN YEREL • İNTERNETSİZ</span>
+              </div>
+
+              <label id="advisor-dropzone" class="cursor-pointer rounded-none bg-surface-container-lowest border border-dashed theme-accent-border p-gutter-sm md:p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm hover:bg-surface-container transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined theme-accent-text shrink-0">upload_file</span>
+                  <div class="flex flex-col min-w-0">
+                    <span id="dropzone-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Kayıt Dosyası (.sav) veya Ekran Görüntüsü Seç</span>
+                    <span id="dropzone-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Tüm eşleştirmeler cihazında yerel olarak çalışır; veri dışarı gönderilmez.</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-md" class="shrink-0 font-label text-label-md px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface uppercase">Dosya Seç</span>
+                <input type="file" class="hidden" onchange="handleFileSelect(this)">
+              </label>
+
+              <div id="advisor-keyword-row" class="flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="keyword-input" type="text" placeholder="Belirti veya takılma yaz (örn: kapı açılmıyor, asansör, Xash3D)..." class="min-w-0 flex-1 rounded-sm bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline">
+                <button type="button" onclick="matchKeyword()" class="shrink-0 theme-accent-bg px-gutter-lg py-gutter-sm rounded-sm border theme-accent-border font-label text-label-md uppercase tracking-wide flex items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md">bolt</span>
+                  <span>Analiz Et</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="applyQuickSymptom(&#39;kapı açılmıyor&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">Kapı açılmıyor</button>
+                <button type="button" onclick="applyQuickSymptom(&#39;asansör çalışmıyor&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">Asansör çalışmıyor</button>
+                <button type="button" onclick="applyQuickSymptom(&#39;Xash3D çöküyor&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm">Xash3D çöküyor</button>
+              </div>
+            </div>
+
+            <div id="action-cards" class="flex flex-col gap-gutter-sm" aria-live="polite"></div>
+
+            <!-- Hata Çözüm Merkezi -->
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md theme-accent-text">build</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Hata Çözüm Kartları</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase">MOTOR &amp; OYUN</span>
+              </div>
+              <div id="error-filters" class="flex flex-wrap gap-gutter-xs"></div>
+              <div id="error-list" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: EKİPMAN -->
+          <div id="panel-equipment" class="hidden flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <h2 id="equipment-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Half-Life Ekipman &amp; Silahlar</h2>
+                <span id="equipment-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft uppercase">5 SİLAH</span>
+              </div>
+              <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-xs sm:p-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+                <code id="equipment-combo-cmd" data-design-text-token="label-md" class="font-label text-label-md theme-accent-text truncate select-all">sv_cheats 1; give item_suit; impulse 101</code>
+                <button type="button" onclick="copyCommand(this, document.getElementById(&#39;equipment-combo-cmd&#39;).textContent)" class="shrink-0 inline-flex items-center justify-center gap-1 px-gutter-sm py-gutter-xs rounded-sm theme-accent-bg hover:opacity-90 font-label text-label-sm uppercase">
+                  <span class="material-symbols-outlined text-body-sm">content_copy</span>
+                  <span class="copy-label">Toplu Kopyala</span>
+                </button>
+              </div>
+            </div>
+            <div id="equipment-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm" aria-live="polite"></div>
+          </div>
+
+          <!-- PANEL 5: HARİTA -->
+          <div id="panel-map" class="hidden flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined theme-accent-text">map</span>
+                  <h2 id="map-panel-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bölge Topolojisi &amp; Harita</h2>
+                </div>
+                <span id="map-sector-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft uppercase">SEKTÖR C // C1A0</span>
+              </div>
+
+              <!-- Izgara HUD Yön Şeması -->
+              <div class="rounded-none bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+                <svg id="map-topology-svg" viewBox="0 0 640 220" class="w-full h-44 md:h-52 block" role="img" aria-label="Bölge Izgara Yön Şeması"></svg>
+                <div id="map-sector-tabs" class="mt-gutter-sm grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs"></div>
+              </div>
+
+              <!-- Seçili Bölüm Harita Kodu & Kritik Kaynak Etiketleri -->
+              <div class="rounded-none bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <h3 id="map-detail-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anormal Maddeler</h3>
+                  <div id="map-resource-tags" class="flex flex-wrap gap-gutter-xs"></div>
+                </div>
+                <p id="map-detail-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Anti-Kütle Spektrometresi ve HEV zırh hazırlık alanı.</p>
+                <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                  <code id="map-detail-cmd" data-design-text-token="label-md" class="font-label text-label-md theme-accent-text truncate">map c1a0</code>
+                  <button type="button" onclick="copyCommand(this, document.getElementById(&#39;map-detail-cmd&#39;).textContent)" class="shrink-0 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm theme-accent-bg font-label text-label-sm uppercase">
+                    <span class="material-symbols-outlined text-body-sm">content_copy</span>
+                    <span class="copy-label">Kopyala</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface uppercase">Kontrol Noktaları</h3>
+                <span id="map-checkpoint-count" data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text tabular-nums">2 / 3</span>
+              </div>
+              <div id="map-checkpoints" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+
+          <!-- PANEL 6: DÜŞMANLAR -->
+          <div id="panel-enemies" class="hidden flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="rounded-none bg-surface-container-low border border-outline-variant p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span id="enemy-game-label" data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase tracking-wider">HALF-LIFE • BÖLÜM BAZLI TARAMA</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Düşman Analizi &amp; Zayıflıklar</h2>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button id="enemy-show-all-btn" type="button" onclick="toggleEnemyShowAll()" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change">
+                    Tüm Oyunu Göster
+                  </button>
+                  <span id="enemy-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft uppercase">0 HEDEF</span>
+                </div>
+              </div>
+              <div id="enemy-part-filters" class="flex flex-wrap gap-gutter-xs border-b border-outline-variant pb-gutter-xs"></div>
+              <div id="enemy-danger-filters" class="flex flex-wrap gap-gutter-xs"></div>
+            </div>
+            <div id="enemy-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- SAĞ KENAR SABİT ÇUBUK — 6 MODÜL -->
+        <nav id="hud-nav" aria-label="HUD Modül Çubuğu" class="order-2 md:order-3 sticky top-14 z-10 w-full md:w-36 lg:w-44 shrink-0 md:sticky md:top-20 rounded-none bg-surface-container-low border border-outline-variant p-gutter-xs grid grid-cols-3 md:flex md:flex-col gap-gutter-xs">
+          <div id="hud-nav-title" class="hidden md:flex items-center justify-between px-gutter-xs py-gutter-xs border-b border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase tracking-wider">6 MODÜL</span>
+            <span class="w-2 h-2 rounded-full theme-accent-bg"></span>
+          </div>
+          <button type="button" data-panel-tab="chapters" onclick="switchPanel(&#39;chapters&#39;)" class="panel-tab w-full theme-accent-bg px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border theme-accent-border flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">checklist</span>
+            <span>Bölümler</span>
+          </button>
+          <button type="button" data-panel-tab="cheats" onclick="switchPanel(&#39;cheats&#39;)" class="panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">terminal</span>
+            <span>Hileler</span>
+          </button>
+          <button type="button" data-panel-tab="advisor" onclick="switchPanel(&#39;advisor&#39;)" class="panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">manage_search</span>
+            <span>YZ Danışman</span>
+          </button>
+          <button type="button" data-panel-tab="equipment" onclick="switchPanel(&#39;equipment&#39;)" class="panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">shield</span>
+            <span>Ekipman</span>
+          </button>
+          <button type="button" data-panel-tab="map" onclick="switchPanel(&#39;map&#39;)" class="panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">map</span>
+            <span>Harita</span>
+          </button>
+          <button type="button" data-panel-tab="enemies" onclick="switchPanel(&#39;enemies&#39;)" class="panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm border border-outline-variant flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md">biotech</span>
+            <span>Düşmanlar</span>
+          </button>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GAME_META = {
+      hl1: {
+        subtitle: 'KARANLIK TESİS // HEV-04',
+        title: 'Half-Life',
+        progress: '12 / 18 BÖLÜM',
+        pct: '67%',
+        desc: 'Araştırma tesisi hayatta kalma notları, bölüm geçiş adımları, konsol komutları ve yerel kayıt eşleştirme rehberi.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><path d="M6.5 4.5H10.2L15.8 19.5H12.7L11.1 14.8L8.1 19.5H4.9L9.8 11.8L8.2 7.2H6.5V4.5Z" fill="currentColor"/></svg>'
+      },
+      bs: {
+        subtitle: 'GÜVENLİK // SEKTÖR C',
+        title: 'Blue Shift',
+        progress: '5 / 8 BÖLÜM',
+        pct: '63%',
+        desc: 'Güvenlik kartı kapıları, bilim ekibini kurtarma görevleri ve eski ışınlanma odası kaçış notları.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.8V11.6C4.5 16.5 7.7 20.9 12 22C16.3 20.9 19.5 16.5 19.5 11.6V5.8L12 2.5Z" stroke="currentColor" stroke-width="2"/><path d="M9.5 12L11.3 13.8L15 10.1" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>'
+      },
+      decay: {
+        subtitle: 'TAKTİK LAB // EŞLİ GÖREV',
+        title: 'Decay',
+        progress: '6 / 9 GÖREV',
+        pct: '67%',
+        desc: 'İki kişilik laboratuvar görevleri, lazer bariyeri eşzamanlı kilitleri ve savunma notları.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>'
+      },
+      cs16: {
+        subtitle: 'TAKTİK TİM // CS 1.6',
+        title: 'Counter-Strike 1.6',
+        progress: '8 / 10 HARİTA',
+        pct: '80%',
+        desc: 'Klasik harita çağrıları, yerel bot yönetimi, ekonomi yönetimi ve bomba alanı savunma planları.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2"/><path d="M12 2.5V6.5M12 17.5V21.5M2.5 12H6.5M17.5 12H21.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>'
+      },
+      hl2: {
+        subtitle: 'ŞEHİR 17 // DİRENİŞ',
+        title: 'Half-Life 2',
+        progress: '9 / 14 BÖLÜM',
+        pct: '64%',
+        desc: 'Şehir 17 kaçış rotası, yerçekimi silahı ipuçları, tekne ve araç bölümleri saha notları.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" stroke-dasharray="10 3"/><path d="M9.2 7.5H11.5L14.8 16.5H12.9L12 13.8L10.2 16.5H8.4L11.2 12L10.3 9.2H9.2V7.5Z" fill="currentColor"/></svg>'
+      },
+      ep1: {
+        subtitle: 'HİSAR ÇEKİRDEĞİ // BÖLÜM 1',
+        title: 'Episode One',
+        progress: '3 / 5 BÖLÜM',
+        pct: '60%',
+        desc: 'Çekirdek dengeleme adımları, karanlık tünel savunması ve tren istasyonu tahliye rehberi.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2" stroke="currentColor" stroke-width="2"/><path d="M9.2 7.5H11.5L14.8 16.5H12.9L12 13.8L10.2 16.5H8.4L11.2 12L10.3 9.2H9.2V7.5Z" fill="currentColor"/></svg>'
+      },
+      ep2: {
+        subtitle: 'BEYAZ ORMAN // BÖLÜM 2',
+        title: 'Episode Two',
+        progress: '4 / 7 BÖLÜM',
+        pct: '57%',
+        desc: 'Karınca aslanı mağaraları, roket fırlatma üssü hazırlığı ve dev yürüteç savunma taktikleri.',
+        emblem: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true"><path d="M12 3C7.5 5.2 5 9.2 5 13.5C5 17.5 8 20.5 12 20.5C16 20.5 19 17.5 19 13.5C19 9.2 16.5 5.2 12 3Z" stroke="currentColor" stroke-width="2"/><path d="M9.5 9H11.5L14.5 16.5H12.8L12 14.3L10.5 16.5H8.8L11.2 12.7L10.4 10.4H9.5V9Z" fill="currentColor"/></svg>'
+      }
+    };
+
+    const GAME_CHAPTERS = {
+      hl1: {
+        title: 'Half-Life Bölümleri (18)',
+        items: [
+          { id: 'BÖLÜM 01', map: 'map c0a0', name: "Kara Mesa'ya Geliş", status: 'done', tip: 'Raylı taşıt yolculuğu boyunca tesis anonslarını takip et.', detail: 'Sektör C giriş kapısında güvenlik görevlisinin kapıyı açmasını bekle.' },
+          { id: 'BÖLÜM 02', map: 'map c1a0', name: 'Anormal Maddeler', status: 'done', tip: 'HEV koruyucu zırhını giyip deney odasına in.', detail: 'Asansörden inince duvar şarj istasyonlarından zırhını %100 yap.' },
+          { id: 'BÖLÜM 03', map: 'map c1a1', name: 'Beklenmedik Sonuçlar', status: 'done', tip: 'Levye ile engelleri kırıp çıkış yolunu aç.', detail: 'Asansör boşluklarına dikkat et, bilim insanlarını kapı kilitleri için kullan.' },
+          { id: 'BÖLÜM 04', map: 'map c1a2', name: 'Ofis Kompleksi', status: 'done', tip: 'Dondurucu odadaki vanayı çevir ve tavan havalandırmasını kullan.', detail: 'Elektrikli suyu kesmek için sigorta kutusunu kapat.' },
+          { id: 'BÖLÜM 05', map: 'map c1a3', name: 'Düşman Teması', status: 'done', tip: 'Askeri birliklere karşı siper alıp yüzeye çık.', detail: 'Otomatik taretleri el bombasıyla devre dışı bırak.' },
+          { id: 'BÖLÜM 06', map: 'map c1a4', name: 'Patlama Çukuru', status: 'next', tip: 'Dokunaçları sesle oyalayıp Oksijen, Yakıt ve Güç hatlarını aç.', detail: 'El bombası atarak yaratığın dikkatini diğer tarafa çek.' },
+          { id: 'BÖLÜM 07', map: 'map c2a1', name: 'Güç Aktivasyonu', status: 'next', tip: 'Dev elektrik yaratığını raylı sistemin ana jeneratörüyle durdur.', detail: 'Alt kattaki jeneratör şalterlerini açıp düşmanı elektrik bobinine çek.' },
+          { id: 'BÖLÜM 08', map: 'map c2a2', name: 'Raylar Üzerinde', status: 'locked', tip: 'Raylı vagonla giderken makas yön levhalarına ateş et.', detail: 'Kırmızı oklu yönlendiricilere ateş ederek uydu roketi rampasına ulaş.' },
+          { id: 'BÖLÜM 09', map: 'map c2a3', name: 'Alıkoyma', status: 'locked', tip: 'Su altı yaratığına karşı sakinleşmeden ilerle ve pusudan çık.', detail: 'Pusu sonrası silahlarını yeniden toplayıp atık presinden kaç.' },
+          { id: 'BÖLÜM 10', map: 'map c2a4', name: 'Atık İşleme', status: 'locked', tip: 'Taşıma bantları ve pres makineleri arasından zamanlamayla geç.', detail: 'Silahlarını geri alana kadar çevredeki sağlık istasyonlarını kullan.' },
+          { id: 'BÖLÜM 11', map: 'map c2a4d', name: 'Şüpheli Etik', status: 'locked', tip: 'Lazer odasındaki deney cihazını çalıştırıp çıkış kapısını aç.', detail: 'Bilim insanını güvenlik tarayıcısına getirerek ana kapıyı açtır.' },
+          { id: 'BÖLÜM 12', map: 'map c2a5', name: 'Yüzey Gerilimi', status: 'locked', tip: 'Baraj, mayın tarlası ve helikopter saldırılarını aş.', detail: 'Kanyon geçidinde roketatarla savaş helikopterini düşür.' },
+          { id: 'BÖLÜM 13', map: 'map c3a1', name: "Freeman'ı Unutun!", status: 'locked', tip: 'Hava saldırısı başlamadan yer altı kompleksine in.', detail: 'Tank ve asker çatışmalarından sıyrılıp güvenlik kapısından geç.' },
+          { id: 'BÖLÜM 14', map: 'map c3a2', name: 'Lambda Çekirdeği', status: 'locked', tip: 'Soğutma pompalarını sırasıyla aktif edip ışınlayıcıyı aç.', detail: 'Geçitten atlamadan önce tüm cephane ve zırhını doldur.' },
+          { id: 'BÖLÜM 15', map: 'map c4a1', name: 'Xen Dünyası', status: 'locked', tip: 'Düşük yerçekiminde uzun zıplama modülüyle adalara atla.', detail: 'Şifa havuzlarını kullanarak enerji kaybetmeden portala ulaş.' },
+          { id: 'BÖLÜM 16', map: 'map c4a2', name: "Gonarch'ın İni", status: 'locked', tip: 'Dev yaratığın zayıf alt karnına patlayıcılarla saldır.', detail: 'Mağara çıkışını açana kadar hareket halinde kal.' },
+          { id: 'BÖLÜM 17', map: 'map c4a1a', name: 'Davetsiz Misafir', status: 'locked', tip: 'Üretim tesisindeki asansörlerden tırmanıp tepe portala gir.', detail: 'Uçan kontrolcülere karşı güdümlü silahları kullan.' },
+          { id: 'BÖLÜM 18', map: 'map c4a3', name: 'Nihilanth', status: 'locked', tip: 'Üç iyileştirme kristalini kırıp açılan baş çekirdeğine ateş et.', detail: 'Trambolinlerle yükselip roketatarla son darbeyi vur.' }
+        ]
+      },
+      bs: {
+        title: 'Blue Shift Bölümleri (7)',
+        items: [
+          { id: 'BÖLÜM 01', map: 'map ba_tram1', name: 'Lojmanlar Bölgesi', status: 'done', tip: 'Güvenlik treniyle Sektör G görev noktasına ulaş.', detail: 'Dolap bölgesine giden koridorları takip et.' },
+          { id: 'BÖLÜM 02', map: 'map ba_security1', name: 'Güvensizlik', status: 'done', tip: 'Dolabından güvenlik yeleğini ve tabancanı al.', detail: 'Sektör G asansörüne binmeden önce atış poligonunda ekstra mermi topla.' },
+          { id: 'BÖLÜM 03', map: 'map ba_canal1', name: 'Görev Çağrısı', status: 'next', tip: 'Kanalizasyon ve bakım tünellerinden yüzeye tırman.', detail: 'Karanlık su tünellerinde el fenerini tasarruflu kullan.' },
+          { id: 'BÖLÜM 04', map: 'map ba_yard1', name: 'Tutsak Yük', status: 'next', tip: 'Bilim insanını tren vagonundaki kilitli odadan kurtar.', detail: 'Askeri devriyeleri temizledikten sonra vagon kilidini levyeyle kır.' },
+          { id: 'BÖLÜM 05', map: 'map ba_xen1', name: 'Odak Noktası', status: 'locked', tip: 'Xen sınır dünyasındaki eski odak cihazını hizala.', detail: 'Şifa havuzlarını kullanarak enerji topla ve geri dönüş portalını aç.' },
+          { id: 'BÖLÜM 06', map: 'map ba_power1', name: 'Güç Mücadelesi', status: 'locked', tip: 'Işınlanma güç hücresini alt katta şarj edip yukarı taşı.', detail: 'Su seviyesini düşürdükten sonra güç kablosunu ana konsola bağla.' },
+          { id: 'BÖLÜM 07', map: 'map ba_teleport1', name: 'İnanç Sıçraması', status: 'locked', tip: 'Bilim ekibini tahliye edip son portaldan kaç.', detail: 'Askerler kapıyı kırmadan önce jeneratörleri dengede tut.' }
+        ]
+      },
+      decay: {
+        title: 'Decay Görevleri (11)',
+        items: [
+          { id: 'GÖREV 01', map: 'map dy_accident1', name: 'Çift Erişim', status: 'done', tip: 'İki karakteri sırayla güvenlik anahtar panellerine götür.', detail: 'Lazer bariyerlerini eşzamanlı devre dışı bırak.' },
+          { id: 'GÖREV 02', map: 'map dy_hazard', name: 'Tehlikeli Parkur', status: 'done', tip: 'Eşli engel parkurunda birbirine platform aç.', detail: 'Zıplama ve duvar şarj noktalarını koordineli kullan.' },
+          { id: 'GÖREV 03', map: 'map dy_uplink', name: 'Yüzey Gerilimi', status: 'done', tip: 'Yüzeydeki askeri devriyeleri iki koldan temizle.', detail: 'Çapraz ateş açarak taretleri hızlıca etkisizleştir.' },
+          { id: 'GÖREV 04', map: 'map dy_dampen', name: 'Xen Saldırıları', status: 'next', tip: 'Işınlanma istasyonunu dalga dalga gelen yaratıklara karşı savun.', detail: 'Mermi sandıklarını iki oyuncu arasında paylaştır.' },
+          { id: 'GÖREV 05', map: 'map dy_dorms', name: 'Patlama Çukuru', status: 'next', tip: 'Yük asansörünü koruyarak alt katlara in.', detail: 'Bir oyuncu düğmeleri açarken diğeri koruma ateşi açmalı.' },
+          { id: 'GÖREV 06', map: 'map dy_signal', name: 'Hızlı Çekirdek', status: 'locked', tip: 'Süre dolmadan çekirdek soğutma vanalarını kapat.', detail: 'Kısa yolları kullanarak iki kanadı aynı anda kontrol et.' },
+          { id: 'GÖREV 07', map: 'map dy_focus', name: 'Yarık', status: 'locked', tip: 'Boyut yarığını kapatmak için anten dizilimini ayarla.', detail: 'Enerji dalgalarını kesmek için sigortaları sırayla indir.' },
+          { id: 'GÖREV 08', map: 'map dy_lasers', name: 'Yeşil Kod', status: 'locked', tip: 'Acil durum protokolünü devreye alıp sığınağa ulaş.', detail: 'Kilitli güvenlik kapılarını eşzamanlı kart okuyucularla aç.' },
+          { id: 'GÖREV 09', map: 'map dy_fubar', name: 'Şüpheli Etik', status: 'locked', tip: 'Örnek kristalini koruma kalkanı altında taşı.', detail: 'Taşıyıcı karakteri uzaktan gelen saldırılara karşı koru.' },
+          { id: 'GÖREV 10', map: 'map dy_outro', name: 'Karanlık İletken', status: 'locked', tip: 'Karanlık tünellerde el feneri koordinasyonuyla ilerle.', detail: 'Düşman yuvalarını patlayıcılarla temizle.' },
+          { id: 'GÖREV 11', map: 'map dy_alien', name: 'İç Çatışma', status: 'locked', tip: 'Son savunma hattında tesis çıkışını güvenli hale getir.', detail: 'Tüm ağır silahları son dalga için sakla.' }
+        ]
+      },
+      cs16: {
+        title: 'Harita & Mod Rehberi (4)',
+        items: [
+          { id: 'MOD 01', map: 'map de_dust2', name: 'Bomba İmha Rehberi', status: 'done', tip: 'Bomba alanına girerken sis ve kör edici bomba ile açıları kapat.', detail: 'İmha kiti alarak çözme süresini yarıya indir; ses kasmak için yürüme tuşunu kullan.' },
+          { id: 'MOD 02', map: 'map cs_office', name: 'Rehine Kurtarma Rehberi', status: 'done', tip: 'Rehineleri güvenli bölgeye taşırken yan koridorları kontrol et.', detail: 'Rehinelerin takılmaması için dar kapılardan tek sıra geç.' },
+          { id: 'MOD 03', map: 'map de_inferno', name: 'Yerel Bot Komutları', status: 'next', tip: 'Antrenman için bot zorluğunu ve silah kısıtlamalarını ayarla.', detail: 'Konsoldan bot_add_t, bot_add_ct ve bot_knives_only komutlarını kullan.' },
+          { id: 'MOD 04', map: 'map de_nuke', name: 'Sunucu ve Ekonomi Ayarları', status: 'next', tip: 'Yerel ağ maçları için tur süresi ve başlangıç parasını düzenle.', detail: 'mp_roundtime ve mp_startmoney ayarlarını oyun öncesi konsoldan gir.' }
+        ]
+      },
+      hl2: {
+        title: 'Half-Life 2 Bölümleri (14)',
+        items: [
+          { id: 'BÖLÜM 01', map: 'map d1_trainstation_01', name: 'Varış Noktası', status: 'done', tip: 'Güvenlik taramasından geçip direniş sığınağına ulaş.', detail: 'Çatılardan kaçarken sivil devriyelerin görüş açısından uzak dur.' },
+          { id: 'BÖLÜM 02', map: 'map d1_trainstation_05', name: '"Unutulmaz Bir Gün"', status: 'done', tip: 'Laboratuvardaki ışınlanma deneyi sonrası çıkış yolunu bul.', detail: 'HEV zırhını aldıktan sonra kanal girişine yönel.' },
+          { id: 'BÖLÜM 03', map: 'map d1_canals_01', name: 'Kanal Rotası', status: 'done', tip: 'Demiryolu ve su kanalları boyunca ilerleyip tekneye ulaş.', detail: 'Patlayıcı varilleri takipçilere karşı kullan.' },
+          { id: 'BÖLÜM 04', map: 'map d1_canals_06', name: 'Su Tehlikesi', status: 'done', tip: 'Hava teknesiyle baraj kapaklarını aç ve avcı helikopterini düşür.', detail: 'Tekneye takılan makineli silahla helikopterin arka pervanesini hedef al.' },
+          { id: 'BÖLÜM 05', map: 'map d1_eli_01', name: 'Doğu Kara Mesa', status: 'done', tip: 'Yerçekimi silahı eğitimini tamamla ve köpek ile oyna.', detail: 'Baskın başlayınca Ravenholm tüneline kaç.' },
+          { id: 'BÖLÜM 06', map: 'map d1_town_01', name: '"Ravenholm\'a Gitmiyoruz..."', status: 'next', tip: 'Yerçekimi silahı ile testere bıçaklarını fırlat.', detail: 'Mermi tasarrufu için patlayıcı varilleri ve elektrik tuzaklarını kullan.' },
+          { id: 'BÖLÜM 07', map: 'map d2_coast_01', name: 'Otoyol 17', status: 'next', tip: 'Arazi aracıyla kıyı yolunu takip edip köprü güç alanını kapat.', detail: 'Terk edilmiş evlerdeki roketatar sandıklarını topla.' },
+          { id: 'BÖLÜM 08', map: 'map d2_coast_09', name: 'Kum Tuzakları', status: 'locked', tip: 'Kuma basmadan tahta ve metal plakalar üzerinde ilerle.', detail: 'Karınca aslanı kontrol küresini aldıktan sonra sürüye komuta et.' },
+          { id: 'BÖLÜM 09', map: 'map d2_prison_01', name: 'Nova Prospekt', status: 'locked', tip: 'Hapishane kanatlarını aş ve otomatik taretleri yeniden programla.', detail: 'Karınca aslanlarını koridorlara göndererek yolu aç.' },
+          { id: 'BÖLÜM 10', map: 'map d2_prison_06', name: 'Dolaşıklık', status: 'locked', tip: 'Işınlayıcı şarj olurken taretlerle odayı savun.', detail: 'Üç taretin tamamını giriş kapılarına yönlendir.' },
+          { id: 'BÖLÜM 11', map: 'map d3_c17_01', name: 'Başkarşıt Bir', status: 'locked', tip: 'Direniş mangalarını yönetip Şehir 17 sokaklarını ele geçir.', detail: 'Yüksek binalardaki keskin nişancıları el bombasıyla indir.' },
+          { id: 'BÖLÜM 12', map: 'map d3_c17_09', name: '"Freeman\'ı Takip Edin!"', status: 'locked', tip: 'İstihbarat binasındaki bastırma cihazını devre dışı bırak.', detail: 'Dev yürüteçlere karşı çatı katındaki sonsuz roket sandığını kullan.' },
+          { id: 'BÖLÜM 13', map: 'map d3_citadel_01', name: 'Velinimetlerimiz', status: 'locked', tip: 'Güçlendirilmiş yerçekimi silahıyla hisar içi savunmayı yar.', detail: 'Düşman askerlerini enerji alanlarına fırlat.' },
+          { id: 'BÖLÜM 14', map: 'map d3_breen_01', name: 'Karanlık Enerji', status: 'locked', tip: 'Portal açılmadan tepe reaktöründeki koruma halkalarını kır.', detail: 'Enerji toplarını yakalayıp doğrudan reaktör çekirdeğine fırlat.' }
+        ]
+      },
+      ep1: {
+        title: 'Episode One Bölümleri (5)',
+        items: [
+          { id: 'BÖLÜM 01', map: 'map ep1_citadel_00', name: 'Gereksiz Alarm', status: 'done', tip: 'Hisar dışından çekirdek girişine güvenli iniş yap.', detail: 'Köprü enkazından geçerken Alyx ile koordineli ilerle.' },
+          { id: 'BÖLÜM 02', map: 'map ep1_citadel_03', name: 'Doğrudan Müdahale', status: 'next', tip: 'Çekirdek odasındaki enerji köprülerini sırayla aç.', detail: 'Enerji toplarını yerçekimi silahıyla yakalayıp yuvalara fırlat.' },
+          { id: 'BÖLÜM 03', map: 'map ep1_c17_00', name: 'Alt Yaşam', status: 'next', tip: 'Karanlık tünellerde el feneriyle düşmanları işaretleyip ilerle.', detail: 'Asansör gelene kadar işaret fişekleriyle görüş alanı aç.' },
+          { id: 'BÖLÜM 04', map: 'map ep1_c17_02', name: 'Şehir Kaçışı', status: 'locked', tip: 'Sivilleri tren istasyonuna güvenli şekilde ulaştır.', detail: 'Her turda sivil grubunu koruyarak istasyon kapısına eşlik et.' },
+          { id: 'BÖLÜM 05', map: 'map ep1_c17_06', name: 'Çıkış 17', status: 'locked', tip: 'İstasyon avlusundaki dev yürüteci yok edip trene bin.', detail: 'Konteynerlerin arkasından roketatarla ateş et.' }
+        ]
+      },
+      ep2: {
+        title: 'Episode Two Bölümleri (7)',
+        items: [
+          { id: 'BÖLÜM 01', map: 'map ep2_outland_01', name: 'Beyaz Ormana Doğru', status: 'done', tip: 'Tren enkazından çıkıp iletişim istasyonuna ulaş.', detail: 'Yerçekimi silahıyla enkaz kapılarını aç.' },
+          { id: 'BÖLÜM 02', map: 'map ep2_outland_02', name: 'Bu Vortal Sarmal', status: 'done', tip: 'Mağaradaki karınca aslanı larvalarını temizle.', detail: 'Savunma taretlerini dar geçitlere yerleştirip enerji akışını koru.' },
+          { id: 'BÖLÜM 03', map: 'map ep2_outland_06', name: 'Freeman Pontifex', status: 'done', tip: 'Yıkık köprüden geçip spor aracını çalıştır.', detail: 'Zehirli yaratıklara karşı aracın hızını kullan.' },
+          { id: 'BÖLÜM 04', map: 'map ep2_outland_07', name: 'Koruma Atışı', status: 'next', tip: 'Avcı helikopterini kendi mayınlarını geri fırlatarak düşür.', detail: 'Yere düşen yuvarlak mayınları yerçekimi silahıyla yakala.' },
+          { id: 'BÖLÜM 05', map: 'map ep2_outland_09', name: 'Radarın Altında', status: 'next', tip: 'Otomatik taret kulesini devre dışı bırakıp üsse gir.', detail: 'Eski ambardan gizli tüneli kullanarak kulenin arkasına sız.' },
+          { id: 'BÖLÜM 06', map: 'map ep2_outland_11', name: 'Bizim Ortak Düşmanımız', status: 'locked', tip: 'Dev yürüteçleri yapışkan bombalarla yok et.', detail: 'Aracının arkasına bomba yerleştirip yürüteç bacaklarının arasına fırlat.' },
+          { id: 'BÖLÜM 07', map: 'map ep2_outland_12', name: 'Son Bir Dakika', status: 'locked', tip: 'Roket fırlatma üssünü savunup geri sayımı tamamla.', detail: 'Fırlatma kapakları kapanmadan kontrol odasına dön.' }
+        ]
+      }
+    };
+
+    const BASE_HL_COMMANDS = [
+      { cmd: 'sv_cheats 1', tag: 'ZORUNLU', desc: 'Hile komutlarını etkinleştirmek için konsola ilk olarak bu kodu yaz.' },
+      { cmd: 'god', tag: 'SAVUNMA', desc: 'Ölümsüzlük modunu açar veya kapatır; hasar ve düşme etkilenmez.' },
+      { cmd: 'noclip', tag: 'HAREKET', desc: 'Duvarlardan geçme ve haritada serbestçe uçma modunu açar.' },
+      { cmd: 'impulse 101', tag: 'SİLAH', desc: 'Tüm silahları, tam cephaneyi ve zırh şarjını anında verir (HL1).' },
+      { cmd: 'give weapon_physcannon', tag: 'ÖZEL SİLAH', desc: 'Yerçekimi silahını envantere anında ekler (HL2).' },
+      { cmd: 'map c1a0', tag: 'HIZLI HARİTA', desc: 'Half-Life başlangıç haritasına doğrudan geçiş yapar.' },
+      { cmd: 'map d1_trainstation_01', tag: 'HIZLI HARİTA', desc: 'Half-Life 2 Şehir 17 giriş haritasına doğrudan geçiş yapar.' }
+    ];
+
+    const GAME_CHEATS = {
+      hl1: { title: 'Half-Life Hile Kodları', commands: [...BASE_HL_COMMANDS, { cmd: 'give item_suit', tag: 'EKİPMAN', desc: 'Koruyucu zırhı beklemeden karaktere giydirir.' }] },
+      bs: { title: 'Blue Shift Hile Kodları', commands: [...BASE_HL_COMMANDS, { cmd: 'give weapon_shotgun', tag: 'SİLAH', desc: 'Pompalı tüfeği envantere anında ekler.' }] },
+      decay: { title: 'Decay Hile Kodları', commands: BASE_HL_COMMANDS },
+      cs16: {
+        title: 'Counter-Strike 1.6 Komutları',
+        commands: [
+          { cmd: 'sv_cheats 1', tag: 'SUNUCU', desc: 'Yerel sunucuda antrenman ve hile komutlarını etkinleştirir.' },
+          { cmd: 'mp_startmoney 16000', tag: 'EKONOMİ', desc: 'Tur başlangıç parasını en yüksek değer olan 16.000$ yapar.' },
+          { cmd: 'bot_add_t', tag: 'BOT', desc: 'Saldırı takımına çevrimdışı bilgisayar oyuncusu ekler.' },
+          { cmd: 'mp_roundtime 2', tag: 'SUNUCU', desc: 'Tur süresini 2 dakika olarak ayarlar.' },
+          { cmd: 'cl_dynamiccrosshair 0', tag: 'NİŞANGAH', desc: 'Hareket ederken nişangahın açılmasını kapatıp sabitler.' },
+          { cmd: 'noclip', tag: 'HAREKET', desc: 'Bomba ve sis noktalarını incelemek için haritada serbest uçar.' }
+        ]
+      },
+      hl2: { title: 'Half-Life 2 Hile Kodları', commands: [...BASE_HL_COMMANDS, { cmd: 'buddha', tag: 'SAVUNMA', desc: 'Hasar almanı sağlar ancak canın 1 altına düşmez.' }] },
+      ep1: { title: 'Episode One Hile Kodları', commands: [...BASE_HL_COMMANDS, { cmd: 'physcannon_mega_enabled 1', tag: 'ÖZEL', desc: 'Süper yerçekimi silahını her bölümde etkinleştirir.' }] },
+      ep2: { title: 'Episode Two Hile Kodları', commands: [...BASE_HL_COMMANDS, { cmd: 'ch_createjalopy', tag: 'ARAÇ', desc: 'Arazi aracını bulunduğun noktaya çağırır.' }] }
+    };
+
+    const LOCAL_ADVICE = {
+      hl1: [
+        { keys: 'kapı açılmıyor dokunaç çukur oksijen', step: 'ADIM 01 • KAPI & TETİKLEYİCİ ÇÖZÜMÜ', title: 'Güvenlik Kapısı veya Tetikleyici Açılmıyor', body: 'Yakındaki bilim insanını veya güvenlik görevlisini tarayıcıya yaklaştırın; tetikleyici takıldıysa konsoldan `reload` veya `impulse 0` ile yenileyin.' },
+        { keys: 'asansör çalışmıyor fps takıldı', step: 'ADIM 02 • ASANSÖR FİZİK ÇÖZÜMÜ', title: 'Asansör Çalışmıyor veya Sıkışıyor', body: 'GoldSrc motorunda 60 FPS üstü kare hızı asansörleri kilitler. Konsola `fps_max 60` yazıp `reload` ile son kaydı yükleyin.' },
+        { keys: 'xash3d çöküyor hata bellek', step: 'ADIM 03 • XASH3D ÇÖKME ÖNLEMİ', title: 'Xash3D / Motor Çökmesi Çözümü', body: 'Bölüm geçişinde çökme olursa konsola `sv_cheats 1` ardından ilgili `map <kod>` komutunu girerek temiz yükleme yapın.' }
+      ],
+      bs: [
+        { keys: 'kapı açılmıyor vagon tutsak', step: 'ADIM 01 • GÜVENLİK PROTOKOLÜ', title: 'Vagon veya Güvenlik Kapısı Açılmıyor', body: 'Askeri devriyeleri temizledikten sonra vagon kilidini levyeyle kırın; tetikleyici donarsa `reload` komutunu kullanın.' },
+        { keys: 'asansör çalışmıyor güç', step: 'ADIM 02 • ASANSÖR & GÜÇ HÜCRESİ', title: 'Yük Asansörü ve Güç Konsolu', body: 'Alt kattaki jeneratörü açıp `fps_max 60` sınırını uygulayın.' }
+      ],
+      decay: [
+        { keys: 'kapı açılmıyor lazer eşli', step: 'ADIM 01 • EŞZAMANLI KİLİT', title: 'İki Karakteri Kilit Panellerine Yerleştir', body: 'Lazer bariyerini indirmek için her iki araştırmacıyı da karşılıklı güvenlik panellerinde tut.' }
+      ],
+      cs16: [
+        { keys: 'xash3d çöküyor bot sunucu', step: 'ADIM 01 • YEREL SUNUCU KONTROLÜ', title: 'Bot ve Sunucu Kararlılığı', body: 'Yerel maçta takılma olursa `sv_cheats 1` ve `restart` ile turu temiz başlatın.' }
+      ],
+      hl2: [
+        { keys: 'kapı açılmıyor asansör alyx', step: 'ADIM 01 • SOURCE MOTOR TETİKLEYİCİSİ', title: 'NPC veya Kapı Tetikleyicisi Dondu', body: 'Source motorunda NPC donduğunda konsola `sv_cheats 1; ai_disable 0` yazın veya `reload` ile son kayda dönün.' }
+      ],
+      ep1: [
+        { keys: 'asansör çalışmıyor çekirdek', step: 'ADIM 01 • ÇEKİRDEK & ASANSÖR', title: 'Asansör veya Enerji Köprüsü Açılmıyor', body: 'Tüm enerji yuvalarının dolu olduğundan emin olun; gerekirse `reload` uygulayın.' }
+      ],
+      ep2: [
+        { keys: 'xash3d çöküyor mağara taret', step: 'ADIM 01 • BELLEK & ARAÇ', title: 'Orman veya Mağara Sahnesinde Takılma', body: 'Araç takılırsa `sv_cheats 1; ch_createjalopy` ile yeni araç çağırın.' }
+      ]
+    };
+
+    let currentGame = 'hl1';
+    let currentPanel = 'chapters';
+    let currentFilter = 'all';
+
+    function getSavedGame() {
+      const q = new URLSearchParams(window.location.search).get('game');
+      if (q && GAME_META[q]) return q;
+      try {
+        const s = localStorage.getItem('hl_rehber_game');
+        if (s && GAME_META[s]) return s;
+      } catch (e) {}
+      return 'hl1';
+    }
+
+    function selectGame(gameId) {
+      if (!GAME_META[gameId]) return;
+      currentGame = gameId;
+      document.documentElement.setAttribute('data-game', gameId);
+      try { localStorage.setItem('hl_rehber_game', gameId); } catch (e) {}
+
+      const meta = GAME_META[gameId];
+      document.getElementById('header-emblem').innerHTML = meta.emblem;
+      document.getElementById('hero-app-logo').innerHTML = meta.emblem;
+      document.getElementById('header-subtitle').textContent = meta.subtitle;
+      document.getElementById('hero-game-title').textContent = meta.title;
+      document.getElementById('hero-progress-badge').textContent = meta.progress;
+      document.getElementById('hero-progress-bar').style.width = meta.pct;
+      document.getElementById('hero-game-desc').textContent = meta.desc;
+
+      document.querySelectorAll('[data-game-card]').forEach(card => {
+        const id = card.getAttribute('data-game-card');
+        const pill = document.querySelector(`[data-active-pill="${id}"]`);
+        card.classList.remove('border-2', 'theme-accent-border', 'border-outline-variant');
+        if (id === gameId) {
+          card.classList.add('border-2', 'theme-accent-border');
+          if (pill) pill.hidden = false;
+        } else {
+          card.classList.add('border', 'border-outline-variant');
+          if (pill) pill.hidden = true;
+        }
+      });
+
+      document.getElementById('guide-title').textContent = GAME_CHAPTERS[gameId].title;
+      document.getElementById('cheats-title').textContent = GAME_CHEATS[gameId].title;
+      activeErrorCat = 'Tümü';
+      activeSectorIdx = 0;
+      activeEnemyPartIdx = 0;
+      activeDangerFilter = 'Tümü';
+      showAllEnemies = false;
+      renderChapters();
+      renderCheats();
+      renderBuilder();
+      renderSteps();
+      renderErrors();
+      renderEquipment();
+      renderMapPanel();
+      renderEnemies();
+    }
+
+    let currentLayout = 'landscape';
+
+    function getTabClass(active) {
+      const base = active
+        ? 'panel-tab w-full theme-accent-bg border theme-accent-border'
+        : 'panel-tab w-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant';
+      if (currentLayout === 'portrait') {
+        return `${base} px-gutter-xs py-gutter-xs rounded-sm flex items-center justify-center gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change`;
+      }
+      return `${base} px-gutter-xs md:px-gutter-sm py-gutter-xs md:py-gutter-sm rounded-sm flex items-center justify-center md:justify-start gap-gutter-xs font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors duration-state-change`;
+    }
+
+    function switchPanel(panelId) {
+      currentPanel = panelId;
+      ['chapters', 'cheats', 'advisor', 'equipment', 'map', 'enemies'].forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        const tab = document.querySelector(`[data-panel-tab="${id}"]`);
+        if (panel) {
+          panel.classList.toggle('hidden', id !== panelId);
+          panel.classList.toggle('flex', id === panelId);
+        }
+        if (tab) {
+          tab.className = getTabClass(id === panelId);
+        }
+      });
+    }
+
+    function toggleCheck(idx) {
+      const items = GAME_CHAPTERS[currentGame].items;
+      items[idx].status = items[idx].status === 'done' ? 'next' : 'done';
+      renderChapters();
+    }
+
+    function filterChapters(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === f;
+        btn.className = active
+          ? 'filter-btn theme-accent-bg px-gutter-md py-gutter-xs rounded-sm border theme-accent-border font-label text-label-md uppercase transition-colors duration-state-change'
+          : 'filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change';
+      });
+      renderChapters();
+    }
+
+    function renderChapters() {
+      const data = GAME_CHAPTERS[currentGame];
+      const list = document.getElementById('chapter-list');
+      const searchEl = document.getElementById('chapter-search');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const doneCount = data.items.filter(i => i.status === 'done').length;
+      const total = data.items.length;
+      const pct = total ? Math.round((doneCount / total) * 100) + '%' : '0%';
+      document.getElementById('chapter-counter').textContent = `${doneCount} / ${total} TAMAMLANDI`;
+      document.getElementById('hero-progress-badge').textContent = `${doneCount} / ${total} BÖLÜM`;
+      document.getElementById('hero-progress-bar').style.width = pct;
+
+      const filtered = data.items
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => currentFilter === 'all' || item.status === currentFilter)
+        .filter(item => !query || item.name.toLowerCase().includes(query) || item.id.toLowerCase().includes(query) || item.tip.toLowerCase().includes(query) || item.map.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="rounded-none bg-surface-container border border-outline-variant p-gutter-lg text-center text-on-surface-variant font-body text-body-md">Eşleşen bölüm bulunamadı.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const isDone = item.status === 'done';
+        const isNext = item.status === 'next';
+        const badgeClass = isDone
+          ? 'bg-success-container text-on-success-container border-success'
+          : isNext
+            ? 'theme-accent-soft'
+            : 'bg-surface-container-highest text-on-surface-variant border-outline-variant';
+        const badgeText = isDone ? 'TAMAMLANDI' : isNext ? 'SIRADAKİ' : 'KİLİTLİ';
+
+        return `
+          <article class="rounded-none bg-surface-container border ${isNext ? 'theme-accent-border border-l-4' : 'border-outline-variant'} p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm min-w-0">
+                <button type="button" onclick="toggleCheck(${item.idx})" aria-label="${item.name} tamamlandı olarak işaretle"
+                  class="mt-0.5 w-6 h-6 rounded-sm border flex items-center justify-center shrink-0 ${isDone ? 'bg-success border-success text-on-success' : 'bg-surface-container-lowest border-outline text-transparent'}">
+                  <span class="material-symbols-outlined text-body-md">check</span>
+                </button>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">${item.id}</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md ${isDone ? 'text-on-surface-variant line-through' : 'text-on-surface'}">${item.name}</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border uppercase ${badgeClass}">${badgeText}</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${item.tip}</p>
+            <div class="flex items-center justify-between gap-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase shrink-0">HARİTA:</span>
+                <code class="font-label text-label-md theme-accent-text truncate">${item.map}</code>
+              </div>
+              <button type="button" onclick="copyCommand(this, '${item.map.replace(/'/g, "\\'")}')"
+                class="shrink-0 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant hover:theme-accent-border text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-sm">content_copy</span>
+                <span class="copy-label">Kopyala</span>
+              </button>
+            </div>
+            <details class="group pt-gutter-xs border-t border-outline-variant">
+              <summary class="cursor-pointer list-none flex items-center justify-between text-on-surface-variant hover:text-on-surface font-label text-label-md py-gutter-xs">
+                <span>Kısa Taktik Not</span>
+                <span class="material-symbols-outlined text-body-md">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs">${item.detail}</p>
+            </details>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyCommand(btn, cmdText) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmdText).catch(() => {});
+      }
+      const label = btn.querySelector('.copy-label');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (label) label.textContent = 'Kopyalandı';
+      if (icon) icon.textContent = 'check';
+      btn.classList.add('bg-success', 'text-on-success', 'border-success');
+      setTimeout(() => {
+        if (label) label.textContent = 'Kopyala';
+        if (icon) icon.textContent = 'content_copy';
+        btn.classList.remove('bg-success', 'text-on-success', 'border-success');
+      }, 1500);
+    }
+
+    let currentCheatFilter = 'all';
+
+    function filterCheats(f) {
+      currentCheatFilter = f;
+      document.querySelectorAll('.cheat-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cheat-filter') === f;
+        btn.className = active
+          ? 'cheat-filter-btn theme-accent-bg px-gutter-md py-gutter-xs rounded-sm border theme-accent-border font-label text-label-md uppercase transition-colors duration-state-change'
+          : 'cheat-filter-btn bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-md uppercase transition-colors duration-state-change';
+      });
+      renderCheats();
+    }
+
+    function renderCheats() {
+      const query = (document.getElementById('cheat-search').value || '').trim().toLowerCase();
+      const data = GAME_CHEATS[currentGame];
+      const mapItems = GAME_CHAPTERS[currentGame].items.map(ch => ({
+        cmd: ch.map,
+        tag: 'HARİTA KODU',
+        desc: `${ch.id} — ${ch.name}`,
+        kind: 'maps'
+      }));
+      const cheatItems = data.commands.map(c => ({ ...c, kind: 'cheats' }));
+      const allItems = [...cheatItems, ...mapItems];
+      const grid = document.getElementById('cheat-grid');
+
+      const filtered = allItems
+        .filter(c => currentCheatFilter === 'all' || c.kind === currentCheatFilter)
+        .filter(c =>
+          c.cmd.toLowerCase().includes(query) ||
+          c.desc.toLowerCase().includes(query) ||
+          c.tag.toLowerCase().includes(query)
+        );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-none bg-surface-container border border-outline-variant p-gutter-lg text-center text-on-surface-variant font-body text-body-md">Aranan komut veya harita kodu bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="rounded-none bg-surface-container border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm border theme-accent-soft uppercase">${c.tag}</span>
+            <button type="button" onclick="copyCommand(this, '${c.cmd.replace(/'/g, "\\'")}')"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant hover:theme-accent-border text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md">content_copy</span>
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs">
+            <code data-design-text-token="label-md" class="font-label text-label-md theme-accent-text break-all">${c.cmd}</code>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${c.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const f = input.files[0];
+        document.getElementById('dropzone-title').textContent = `Seçilen Dosya: ${f.name}`;
+        document.getElementById('dropzone-sub').textContent = 'Yerel kayıt anahtar kelimeleri tarandı.';
+        document.getElementById('analysis-source').textContent = 'YEREL DOSYA EŞLEŞTİRİLDİ';
+        renderSteps();
+      }
+    }
+
+    function matchKeyword() {
+      document.getElementById('analysis-source').textContent = 'YEREL EŞLEŞTİRME TAMAMLANDI';
+      renderSteps();
+    }
+
+    function renderSteps() {
+      const q = (document.getElementById('keyword-input').value || '').trim().toLowerCase();
+      const steps = LOCAL_ADVICE[currentGame];
+      const filtered = q
+        ? steps.filter(s => s.keys.includes(q) || s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q))
+        : steps;
+
+      const list = filtered.length ? filtered : steps;
+      document.getElementById('action-cards').innerHTML = list.map(s => `
+        <article class="rounded-none bg-surface-container border border-outline-variant border-l-4 theme-accent-border p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase tracking-wider">${s.step}</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${s.title}</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">${s.body}</p>
+        </article>
+      `).join('');
+    }
+
+    let builderTokens = ['sv_cheats 1'];
+    let activeErrorCat = 'Tümü';
+
+    const GAME_ERRORS = {
+      hl1: [
+        { cat: 'Fizik / FPS', title: 'Asansörler 60 FPS üstünde takılıyor', desc: 'GoldSrc motorunda yüksek kare hızı fizik çarpışmalarını bozar.', cmd: 'fps_max 60; fps_override 0' },
+        { cat: 'Görüntü', title: 'Geniş ekranda siyah çerçeve veya bulanıklık', desc: 'Başlatma parametrelerine OpenGL ve FBO kapatma ekleyin.', cmd: '-gl -w 1280 -h 720 -nofbo' },
+        { cat: 'Ses', title: 'Mağara yankısı tüm oyunda takılı kaldı', desc: 'Ses motorunu sıfırlayarak ortam yankısını temizleyin.', cmd: 'room_type 0; snd_restart' }
+      ],
+      bs: [
+        { cat: 'Fizik / FPS', title: 'Yük asansörü hareket etmiyor', desc: 'Yüksek FPS kaynaklı fizik sıkışmasını 60 FPS sınırıyla çözün.', cmd: 'fps_max 60' },
+        { cat: 'Görüntü', title: 'Karanlık koridorlar aşırı koyu', desc: 'Gama ve parlaklık değerini konsoldan artırın.', cmd: 'gamma 3; brightness 2' }
+      ],
+      decay: [
+        { cat: 'Tetikleyici', title: 'Eşli kapı tarayıcısı tek karakterle açılmıyor', desc: 'Tek kişilik modda karakterler arası hızlı geçiş yapın.', cmd: 'restart' }
+      ],
+      cs16: [
+        { cat: 'Ağ / FPS', title: 'Yüksek ping ve mermi kaybı (Loss/Choke)', desc: 'İstemci ağ oranlarını standart rekabetçi değerlere çekin.', cmd: 'rate 25000; cl_cmdrate 101; cl_updaterate 101' },
+        { cat: 'Görüntü', title: 'Sis bombası içinde FPS düşüşü', desc: 'Düşük sistemlerde parçacık yoğunluğunu azaltın.', cmd: 'fastsprites 2; max_smokepuffs 30' }
+      ],
+      hl2: [
+        { cat: 'Tetikleyici', title: 'NPC’ler dondu (A.I. Disabled)', desc: 'Source motorunda yapay zeka kilidini anında açın.', cmd: 'ai_disable 0' },
+        { cat: 'Görüntü', title: 'Pembe-siyah dama tahtası doku hatası', desc: 'Eksik ışık/yansıma küplerini geçici olarak kapatın.', cmd: 'mat_specular 0' }
+      ],
+      ep1: [
+        { cat: 'Görüntü', title: 'El feneri tünellerde FPS düşürüyor', desc: 'Dinamik gölge kalitesini dengeleyin.', cmd: 'r_flashlightdepthtexture 0' },
+        { cat: 'Tetikleyici', title: 'Alyx asansöre binmiyor', desc: 'Yapay zeka durumunu yenileyin.', cmd: 'ai_disable 0' }
+      ],
+      ep2: [
+        { cat: 'Çökme', title: 'Orman sahnelerinde bellek taşması', desc: 'Doku akış belleğini artırın.', cmd: 'mem_max_heapsize 512' },
+        { cat: 'Fizik / FPS', title: 'Kaslı araba (Muscle Car) takılı kaldı', desc: 'Aracı yeniden çağırmak için konsol komutu kullanın.', cmd: 'ch_createjeep' }
+      ]
+    };
+
+    function renderBuilder() {
+      const pillsEl = document.getElementById('builder-pills');
+      const outputEl = document.getElementById('builder-output');
+      if (!pillsEl || !outputEl) return;
+      const options = ['sv_cheats 1', 'god', 'impulse 101', 'noclip'];
+      pillsEl.innerHTML = options.map(tok => {
+        const active = builderTokens.includes(tok);
+        return `
+          <button type="button" onclick="toggleBuilderToken('${tok}')"
+            class="px-gutter-sm py-gutter-xs rounded-sm border transition-colors duration-state-change font-label text-label-sm ${active ? 'theme-accent-soft' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface'}">
+            ${active ? '✓ ' : '+ '}${tok}
+          </button>
+        `;
+      }).join('');
+      const firstMap = (GAME_CHAPTERS[currentGame].items.find(i => i.status === 'next') || GAME_CHAPTERS[currentGame].items[0]).map;
+      outputEl.textContent = [...builderTokens, firstMap].join('; ');
+    }
+
+    function toggleBuilderToken(tok) {
+      if (builderTokens.includes(tok)) {
+        builderTokens = builderTokens.filter(t => t !== tok);
+      } else {
+        builderTokens.push(tok);
+      }
+      renderBuilder();
+    }
+
+    function resetBuilder() {
+      builderTokens = ['sv_cheats 1'];
+      renderBuilder();
+    }
+
+    function applyQuickSymptom(q) {
+      const inp = document.getElementById('keyword-input');
+      if (inp) inp.value = q;
+      matchKeyword();
+    }
+
+    function setErrorCategory(cat) {
+      activeErrorCat = cat;
+      renderErrors();
+    }
+
+    function renderErrors() {
+      const errors = GAME_ERRORS[currentGame] || GAME_ERRORS.hl1;
+      const filtersEl = document.getElementById('error-filters');
+      const listEl = document.getElementById('error-list');
+      if (!filtersEl || !listEl) return;
+      const cats = ['Tümü', ...new Set(errors.map(e => e.cat))];
+      filtersEl.innerHTML = cats.map(c => {
+        const isActive = c === activeErrorCat;
+        return `<button type="button" onclick="setErrorCategory('${c}')" class="px-gutter-sm py-gutter-xs rounded-sm border font-label text-label-sm ${isActive ? 'theme-accent-soft' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface'}">${c}</button>`;
+      }).join('');
+
+      const filtered = errors.filter(e => activeErrorCat === 'Tümü' || e.cat === activeErrorCat);
+      listEl.innerHTML = filtered.map(err => `
+        <article class="rounded-none bg-surface-container border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">${err.title}</h4>
+            <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm theme-accent-soft border uppercase">${err.cat}</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">${err.desc}</p>
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <code data-design-text-token="label-md" class="font-label text-label-md theme-accent-text truncate">${err.cmd}</code>
+            <button type="button" onclick="copyCommand(this, '${err.cmd.replace(/'/g, "\\'")}')"
+              class="shrink-0 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant hover:theme-accent-border text-on-surface font-label text-label-sm uppercase transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-sm">content_copy</span>
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function getInitialLayout() {
+      return window.innerWidth < 768 ? 'portrait' : 'landscape';
+    }
+
+    function setLayoutMode(mode) {
+      currentLayout = mode === 'portrait' ? 'portrait' : 'landscape';
+      const isPortrait = currentLayout === 'portrait';
+      document.documentElement.setAttribute('data-layout', currentLayout);
+      try { localStorage.setItem('hl_rehber_layout', currentLayout); } catch (e) {}
+
+      const icon = document.getElementById('layout-toggle-icon');
+      const label = document.getElementById('layout-toggle-label');
+      if (icon) icon.textContent = isPortrait ? 'stay_current_landscape' : 'stay_current_portrait';
+      if (label) label.textContent = isPortrait ? 'Yatay Mod' : 'Dikey Mod';
+
+      const hudWindow = document.getElementById('hud-window');
+      const headerInner = document.getElementById('header-inner');
+      const hudMain = document.getElementById('hud-main');
+      const hudGrid = document.getElementById('hud-grid');
+      const hudSidebar = document.getElementById('hud-sidebar');
+      const gameList = document.getElementById('game-list');
+      const hudMainSection = document.getElementById('hud-main-section');
+      const hudNav = document.getElementById('hud-nav');
+      const hudNavTitle = document.getElementById('hud-nav-title');
+      const cheatGrid = document.getElementById('cheat-grid');
+      const advisorDropzone = document.getElementById('advisor-dropzone');
+      const advisorKeywordRow = document.getElementById('advisor-keyword-row');
+
+      if (hudWindow) {
+        hudWindow.className = isPortrait
+          ? 'w-full max-w-sm mx-auto min-h-screen md:min-h-0 md:my-gutter-md md:border md:border-outline-variant flex flex-col hud-backdrop'
+          : 'w-full min-h-screen flex flex-col hud-backdrop';
+      }
+      if (headerInner) {
+        headerInner.className = isPortrait
+          ? 'w-full px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-xs'
+          : 'max-w-7xl mx-auto px-page-margin md:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-xs';
+      }
+      if (hudMain) {
+        hudMain.className = isPortrait
+          ? 'flex-1 min-w-0 px-page-margin py-gutter-sm'
+          : 'flex-1 min-w-0 px-page-margin md:px-gutter-lg py-gutter-sm md:py-gutter-lg';
+      }
+      if (hudGrid) {
+        hudGrid.className = isPortrait
+          ? 'w-full flex flex-col gap-gutter-sm'
+          : 'max-w-7xl mx-auto flex flex-col md:flex-row md:items-start gap-gutter-sm md:gap-gutter-lg';
+      }
+      if (hudSidebar) {
+        hudSidebar.className = isPortrait
+          ? 'order-1 w-full flex flex-col gap-gutter-sm'
+          : 'order-1 w-full md:w-80 lg:w-96 shrink-0 flex flex-col gap-gutter-sm md:gap-gutter-md';
+      }
+      if (gameList) {
+        gameList.className = isPortrait
+          ? 'flex flex-row overflow-x-auto pb-gutter-xs gap-gutter-xs'
+          : 'flex flex-row overflow-x-auto pb-gutter-xs md:pb-0 md:flex-col md:overflow-visible gap-gutter-xs';
+      }
+      document.querySelectorAll('.game-card').forEach(card => {
+        card.classList.remove('w-52', 'w-60', 'md:w-full');
+        if (isPortrait) {
+          card.classList.add('w-52');
+        } else {
+          card.classList.add('w-52', 'md:w-full');
+        }
+      });
+      if (hudMainSection) {
+        hudMainSection.className = isPortrait
+          ? 'order-3 flex-1 min-w-0 flex flex-col gap-gutter-sm'
+          : 'order-3 md:order-2 flex-1 min-w-0 flex flex-col gap-gutter-sm md:gap-gutter-md';
+      }
+      if (hudNav) {
+        hudNav.className = isPortrait
+          ? 'order-2 sticky top-14 z-10 w-full rounded-none bg-surface-container-low border border-outline-variant p-gutter-xs grid grid-cols-3 gap-gutter-xs'
+          : 'order-2 md:order-3 sticky top-14 z-10 w-full md:w-36 lg:w-44 shrink-0 md:sticky md:top-20 rounded-none bg-surface-container-low border border-outline-variant p-gutter-xs grid grid-cols-3 md:flex md:flex-col gap-gutter-xs';
+      }
+      if (hudNavTitle) {
+        hudNavTitle.className = isPortrait
+          ? 'hidden'
+          : 'hidden md:flex items-center justify-between px-gutter-xs py-gutter-xs border-b border-outline-variant';
+      }
+      const equipmentGrid = document.getElementById('equipment-grid');
+      const enemyGrid = document.getElementById('enemy-grid');
+      if (cheatGrid) {
+        cheatGrid.className = isPortrait
+          ? 'grid grid-cols-1 gap-gutter-sm'
+          : 'grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm';
+      }
+      if (equipmentGrid) {
+        equipmentGrid.className = isPortrait
+          ? 'grid grid-cols-1 gap-gutter-sm'
+          : 'grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm';
+      }
+      if (enemyGrid) {
+        enemyGrid.className = isPortrait
+          ? 'grid grid-cols-1 gap-gutter-sm'
+          : 'grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm';
+      }
+      if (advisorDropzone) {
+        advisorDropzone.className = isPortrait
+          ? 'cursor-pointer rounded-none bg-surface-container-lowest border border-dashed theme-accent-border p-gutter-sm flex flex-col items-stretch gap-gutter-sm hover:bg-surface-container transition-colors duration-state-change'
+          : 'cursor-pointer rounded-none bg-surface-container-lowest border border-dashed theme-accent-border p-gutter-sm md:p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm hover:bg-surface-container transition-colors duration-state-change';
+      }
+      if (advisorKeywordRow) {
+        advisorKeywordRow.className = isPortrait
+          ? 'flex flex-col gap-gutter-sm'
+          : 'flex flex-col sm:flex-row gap-gutter-sm';
+      }
+
+      switchPanel(currentPanel);
+    }
+
+    function toggleLayoutMode() {
+      setLayoutMode(currentLayout === 'portrait' ? 'landscape' : 'portrait');
+    }
+
+    const EQUIPMENT_DATA = {
+      hl1: {
+        title: 'Half-Life Ekipman & Silahlar',
+        combo: 'sv_cheats 1; give item_suit; impulse 101',
+        items: [
+          { name: 'Levye', role: 'YAKIN DÖVÜŞ', dmg: 35, spd: 90, ammo: 100, cmd: 'give weapon_crowbar', note: 'Sıfır cephane maliyeti; ahşap sandık ve Headcrab için ideal.' },
+          { name: 'Glock 17', role: 'TABANCA', dmg: 45, spd: 80, ammo: 85, cmd: 'give weapon_9mmhandgun', note: 'Su altında ateş edebilen yüksek isabetli yedek silah.' },
+          { name: 'Pompalı Tüfek', role: 'YAKIN / ORTA', dmg: 85, spd: 45, ammo: 60, cmd: 'give weapon_shotgun', note: 'İkincil çifte atışla Zombie ve Bullsquidleri tek seferde durdurur.' },
+          { name: 'MP5 + Bombaatar', role: 'TAKTİK', dmg: 65, spd: 85, ammo: 75, cmd: 'give weapon_9mmAR', note: 'HECU askerlerine karşı seri ateş ve siper arkası bombaatar.' },
+          { name: 'Roketatar (RPG)', role: 'AĞIR SİLAH', dmg: 100, spd: 30, ammo: 35, cmd: 'give weapon_rpg', note: 'Lazer güdümlü roketlerle tank, helikopter ve Nihilanth için.' }
+        ]
+      },
+      hl2: {
+        title: 'Half-Life 2 / Episode Ekipmanları',
+        combo: 'sv_cheats 1; give weapon_physcannon; impulse 101',
+        items: [
+          { name: 'Levye', role: 'YAKIN DÖVÜŞ', dmg: 35, spd: 90, ammo: 100, cmd: 'give weapon_crowbar', note: 'Engel kırma ve yakın mesafe savunması.' },
+          { name: 'USP Match', role: 'TABANCA', dmg: 45, spd: 82, ammo: 85, cmd: 'give weapon_pistol', note: 'Hızlı şarjör değişimi ve orta menzil hassasiyeti.' },
+          { name: 'Pompalı Tüfek', role: 'YAKIN / ORTA', dmg: 85, spd: 50, ammo: 60, cmd: 'give weapon_shotgun', note: 'Ravenholm ve dar koridorlarda yüksek durdurma gücü.' },
+          { name: 'Darbe Tüfeği (AR2)', role: 'COMBINE', dmg: 78, spd: 80, ammo: 70, cmd: 'give weapon_ar2', note: 'Enerji topu ikincil atışıyla avcıları ve askerleri dağıtır.' },
+          { name: 'Yerçekimi Silahı (Mavi Mod)', role: 'ÖZEL MODÜL', dmg: 95, spd: 75, ammo: 100, cmd: 'give weapon_physcannon', note: 'Varil, testere bıçağı ve enerji toplarını fırlatır.' },
+          { name: 'RPG Roketatar', role: 'AĞIR SİLAH', dmg: 100, spd: 35, ammo: 40, cmd: 'give weapon_rpg', note: 'Strider ve Gunship hedeflerine lazer güdümlü vuruş.' }
+        ]
+      },
+      cs16: {
+        title: 'Counter-Strike 1.6 Donanım & Silahlar',
+        combo: 'sv_cheats 1; mp_startmoney 16000',
+        items: [
+          { name: 'Korumalı Yelek + Kask', role: 'SAVUNMA • 1000$', dmg: 0, spd: 100, ammo: 100, cmd: 'vesthelm', note: 'Kafa vuruşu hasarını ve nişangah sarsılmasını büyük ölçüde azaltır.' },
+          { name: 'AK-47', role: 'TÜFEK • 2500$', dmg: 92, spd: 72, ammo: 80, cmd: 'ak47', note: 'Kasklı rakiplere tek kafa atışı; ilk 3 mermide aşağı çekerek kontrol et.' },
+          { name: 'M4A1', role: 'TÜFEK • 3100$', dmg: 82, spd: 80, ammo: 80, cmd: 'm4a1', note: 'Susturuculu düşük geri tepme; orta mesafede seri ve kontrollü.' },
+          { name: 'AWP', role: 'KESKİN • 4750$', dmg: 100, spd: 35, ammo: 40, cmd: 'awp', note: 'Ekonomi güçlüyken al; tek atışta öldürür, atış sonrası hızlı pozisyon değiştir.' }
+        ]
+      }
+    };
+
+    function getEquipmentForGame(gameId) {
+      if (gameId === 'cs16') return EQUIPMENT_DATA.cs16;
+      if (gameId === 'hl2' || gameId === 'ep1' || gameId === 'ep2') return EQUIPMENT_DATA.hl2;
+      return EQUIPMENT_DATA.hl1;
+    }
+
+    function renderEquipment() {
+      const data = getEquipmentForGame(currentGame);
+      const titleEl = document.getElementById('equipment-title');
+      const badgeEl = document.getElementById('equipment-badge');
+      const comboEl = document.getElementById('equipment-combo-cmd');
+      const grid = document.getElementById('equipment-grid');
+      if (!grid) return;
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) badgeEl.textContent = `${data.items.length} DONANIM`;
+      if (comboEl) comboEl.textContent = data.combo;
+
+      grid.innerHTML = data.items.map(w => `
+        <article class="rounded-none bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text uppercase">${w.role}</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${w.name}</h3>
+            </div>
+            <button type="button" onclick="copyCommand(this, '${w.cmd.replace(/'/g, "\\'")}')"
+              class="shrink-0 inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant hover:theme-accent-border text-on-surface font-label text-label-sm uppercase">
+              <span class="material-symbols-outlined text-body-sm">content_copy</span>
+              <span class="copy-label">Kopyala</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant"><span>HASAR</span><span class="tabular-nums">${w.dmg}%</span></div>
+            <div class="w-full h-1.5 bg-surface-container-lowest border border-outline-variant"><div class="h-full theme-accent-bg" style="width:${w.dmg}%"></div></div>
+            <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant"><span>HIZ</span><span class="tabular-nums">${w.spd}%</span></div>
+            <div class="w-full h-1.5 bg-surface-container-lowest border border-outline-variant"><div class="h-full theme-accent-bg" style="width:${w.spd}%"></div></div>
+            <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant"><span>MÜHİMMAT</span><span class="tabular-nums">${w.ammo}%</span></div>
+            <div class="w-full h-1.5 bg-surface-container-lowest border border-outline-variant"><div class="h-full theme-accent-bg" style="width:${w.ammo}%"></div></div>
+          </div>
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs">
+            <code data-design-text-token="label-sm" class="font-label text-label-sm theme-accent-text">${w.cmd}</code>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${w.note}</p>
+        </article>
+      `).join('');
+    }
+
+    let activeSectorIdx = 0;
+    const MAP_SECTORS = [
+      { id: 'SEKTÖR 01', short: 'GİRİŞ', x: 90, y: 120, tags: ['HEV ZIRH', 'ŞARJ %100'], tasks: [{ t: 'HEV koruyucu zırhı giy', done: true }, { t: 'Güvenlik tarayıcısından geç', done: true }, { t: 'Ana asansöre in', done: false }] },
+      { id: 'SEKTÖR 02', short: 'TESİS İÇİ', x: 245, y: 65, tags: ['CEPHANE SANDIĞI', 'SAĞLIK'], tasks: [{ t: 'Vana ve güç şalterlerini aç', done: true }, { t: 'Havalandırma kanalından geç', done: false }] },
+      { id: 'SEKTÖR 03', short: 'YÜZEY / ÇATIŞMA', x: 405, y: 135, tags: ['HEV ŞARJ', 'ROKET CEPHANE'], tasks: [{ t: 'Askeri barikatı aş', done: false }, { t: 'Sinyal kulesini etkinleştir', done: false }] },
+      { id: 'SEKTÖR 04', short: 'ÇEKİRDEK / SON', x: 550, y: 75, tags: ['TAM ŞARJ', 'PORTAL'], tasks: [{ t: 'Soğutma pompalarını çalıştır', done: false }, { t: 'Son hedefe geçiş yap', done: false }] }
+    ];
+
+    function selectMapSector(idx) {
+      activeSectorIdx = idx;
+      renderMapPanel();
+    }
+
+    function toggleMapCheckpoint(taskIdx) {
+      const sec = MAP_SECTORS[activeSectorIdx];
+      if (sec && sec.tasks[taskIdx]) {
+        sec.tasks[taskIdx].done = !sec.tasks[taskIdx].done;
+        renderMapPanel();
+      }
+    }
+
+    function renderMapPanel() {
+      const svg = document.getElementById('map-topology-svg');
+      const tabsEl = document.getElementById('map-sector-tabs');
+      const checkpointsEl = document.getElementById('map-checkpoints');
+      if (!svg || !tabsEl || !checkpointsEl) return;
+
+      const chapters = GAME_CHAPTERS[currentGame].items;
+      const ch = chapters[Math.min(activeSectorIdx * 2, chapters.length - 1)] || chapters[0];
+      const sec = MAP_SECTORS[activeSectorIdx];
+
+      document.getElementById('map-sector-badge').textContent = `${sec.id} // ${ch.map.replace('map ', '').toUpperCase()}`;
+      document.getElementById('map-detail-name').textContent = ch.name;
+      document.getElementById('map-detail-desc').textContent = ch.tip;
+      document.getElementById('map-detail-cmd').textContent = ch.map;
+
+      document.getElementById('map-resource-tags').innerHTML = sec.tags.map(tag => `
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-sm border theme-accent-soft uppercase">${tag}</span>
+      `).join('');
+
+      const gridLines = [
+        '<line x1="0" y1="55" x2="640" y2="55" stroke="#2C323B" stroke-width="1"/>',
+        '<line x1="0" y1="110" x2="640" y2="110" stroke="#2C323B" stroke-width="1"/>',
+        '<line x1="0" y1="165" x2="640" y2="165" stroke="#2C323B" stroke-width="1"/>',
+        '<line x1="160" y1="0" x2="160" y2="220" stroke="#2C323B" stroke-width="1"/>',
+        '<line x1="320" y1="0" x2="320" y2="220" stroke="#2C323B" stroke-width="1"/>',
+        '<line x1="480" y1="0" x2="480" y2="220" stroke="#2C323B" stroke-width="1"/>'
+      ].join('');
+
+      const edges = MAP_SECTORS.slice(0, -1).map((s, i) => {
+        const n = MAP_SECTORS[i + 1];
+        return `<line x1="${s.x}" y1="${s.y}" x2="${n.x}" y2="${n.y}" stroke="#6E7785" stroke-width="2" stroke-dasharray="6 4"/>`;
+      }).join('');
+
+      const nodes = MAP_SECTORS.map((s, i) => {
+        const active = i === activeSectorIdx;
+        return `
+          <g style="cursor:pointer" onclick="selectMapSector(${i})">
+            <circle cx="${s.x}" cy="${s.y}" r="${active ? 22 : 16}" fill="${active ? 'var(--accent-container)' : '#1C2026'}" stroke="${active ? 'var(--accent)' : '#6E7785'}" stroke-width="${active ? 3 : 2}"/>
+            <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" fill="${active ? 'var(--accent)' : '#F1F3F5'}" font-family="Geist Mono, monospace" font-size="12" font-weight="600">${i + 1}</text>
+            <text x="${s.x}" y="${s.y + 38}" text-anchor="middle" fill="${active ? 'var(--accent)' : '#A8B0BC'}" font-family="Geist Mono, monospace" font-size="11">${s.short}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = gridLines + edges + nodes;
+
+      tabsEl.innerHTML = MAP_SECTORS.map((s, i) => `
+        <button type="button" onclick="selectMapSector(${i})"
+          class="px-gutter-xs py-gutter-xs rounded-sm border font-label text-label-sm uppercase ${i === activeSectorIdx ? 'theme-accent-bg theme-accent-border' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface'}">
+          ${i + 1}. ${s.short}
+        </button>
+      `).join('');
+
+      const doneCount = sec.tasks.filter(t => t.done).length;
+      document.getElementById('map-checkpoint-count').textContent = `${doneCount} / ${sec.tasks.length}`;
+      checkpointsEl.innerHTML = sec.tasks.map((task, idx) => `
+        <button type="button" onclick="toggleMapCheckpoint(${idx})"
+          class="w-full text-left rounded-none bg-surface-container border ${task.done ? 'border-success' : 'border-outline-variant'} p-gutter-sm flex items-center gap-gutter-sm">
+          <span class="w-5 h-5 rounded-sm border flex items-center justify-center shrink-0 ${task.done ? 'bg-success border-success text-on-success' : 'bg-surface-container-lowest border-outline text-transparent'}">
+            <span class="material-symbols-outlined text-body-sm">check</span>
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm ${task.done ? 'line-through text-on-surface-variant' : 'text-on-surface'}">${task.t}</span>
+        </button>
+      `).join('');
+    }
+
+    let activeDangerFilter = 'Tümü';
+    const ENEMY_DATA = [
+      { name: 'Headcrab', danger: 'Düşük', hp: '10 / 0', weak: 'Kafa / Atlama Anı', weapon: 'Levye', tactic: 'Üzerinize atlarken yana kayıp havada tek levye darbesiyle indirin.' },
+      { name: 'Zombie', danger: 'Orta', hp: '50 / 0', weak: 'Gövde / Mesafe', weapon: 'Pompalı Tüfek', tactic: 'Yavaş hareket eder; mesafeyi koruyup yakınlaşınca pompalı ile vurun.' },
+      { name: 'Houndeye', danger: 'Orta', hp: '20 / 0', weak: 'Şok Dalgası Öncesi', weapon: 'MP5 / Pompalı', tactic: 'Şarj sesi duyunca sütun arkasına saklanın veya geri çekilin.' },
+      { name: 'Bullsquid', danger: 'Yüksek', hp: '40 / 0', weak: 'Asit Tükürüğü / Yan Hareket', weapon: 'Pompalı / .357', tactic: 'Asit tükürürken sürekli sağa-sola hareket ederek mermiyle bastırın.' },
+      { name: 'HECU Askeri', danger: 'Yüksek', hp: '50 / 20', weak: 'Siper / El Bombası', weapon: 'MP5 / El Bombası', tactic: 'Koşarken ateş edemez; siper arkasına el bombası atarak yerinden çıkarın.' },
+      { name: 'Combine Askeri', danger: 'Yüksek', hp: '70 / 30', weak: 'Baskı Ateşi / Kafa', weapon: 'Darbe Tüfeği (AR2)', tactic: 'Yüksek ateş gücüne karşı siperde kalın, enerji topuyla grubu dağıtın.' },
+      { name: 'Antlion', danger: 'Orta', hp: '30 / 0', weak: 'Yüksek Ses / Patlayıcı', weapon: 'Pompalı / Yerçekimi Silahı', tactic: 'Patlayıcı variller veya yerçekimi silahıyla ters çevirip savunmasız bırakın.' },
+      { name: 'Strider', danger: 'Çok Yüksek', hp: '350 / 100', weak: 'Roket / Magnusson Cihazı', weapon: 'RPG / Magnusson', tactic: 'Bina içinden roket atın veya aracınızdaki Magnusson cihazını gövdesine yapıştırın.' }
+    ];
+
+    function filterEnemies(d) {
+      activeDangerFilter = d;
+      renderEnemies();
+    }
+
+    function renderEnemies() {
+      const filtersEl = document.getElementById('enemy-danger-filters');
+      const grid = document.getElementById('enemy-grid');
+      const countEl = document.getElementById('enemy-count-badge');
+      if (!filtersEl || !grid) return;
+
+      const levels = ['Tümü', 'Düşük', 'Orta', 'Yüksek', 'Çok Yüksek'];
+      filtersEl.innerHTML = levels.map(l => `
+        <button type="button" onclick="filterEnemies('${l}')"
+          class="px-gutter-sm py-gutter-xs rounded-sm border font-label text-label-sm uppercase ${l === activeDangerFilter ? 'theme-accent-bg theme-accent-border' : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface'}">${l}</button>
+      `).join('');
+
+      const list = ENEMY_DATA.filter(e => activeDangerFilter === 'Tümü' || e.danger === activeDangerFilter);
+      if (countEl) countEl.textContent = `${list.length} HEDEF`;
+
+      grid.innerHTML = list.map(e => `
+        <article class="rounded-none bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${e.name}</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">CAN / ZIRH: <span class="theme-accent-text">${e.hp}</span></span>
+            </div>
+            <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm px-gutter-xs py-gutter-xs rounded-sm border theme-accent-soft uppercase">${e.danger}</span>
+          </div>
+          <div class="rounded-sm bg-surface-container-lowest border border-outline-variant p-gutter-xs flex flex-col gap-0.5 font-label text-label-sm">
+            <div><span class="text-on-surface-variant">ZAYIF NOKTA:</span> <span class="text-on-surface">${e.weak}</span></div>
+            <div><span class="text-on-surface-variant">ÖNERİLEN SİLAH:</span> <span class="theme-accent-text">${e.weapon}</span></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${e.tactic}</p>
+        </article>
+      `).join('');
+    }
+
+    selectGame(getSavedGame());
+    setLayoutMode(getInitialLayout());
+    switchPanel('chapters');
+  </script>
+
+
+</body></html>
